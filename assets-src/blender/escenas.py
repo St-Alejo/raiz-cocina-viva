@@ -1,6 +1,9 @@
 """Lonchera de Raíz y olla de hogao (póster de la cocina). Blender 5.x en background.
 
-Uso: blender -b -P assets-src/blender/escenas.py -- <salida_dir> lonchera|olla [--muestras N] [--res N]
+Uso: blender -b -P assets-src/blender/escenas.py -- <salida_dir> lonchera|olla|olla-video [--muestras N] [--res N]
+
+«olla-video» renderiza un bucle de 96 cuadros (4 s a 24 fps) con la cuchara removiendo; los PNG se
+unen con ffmpeg en MP4/WebM para la sección «La cocina».
 """
 import bpy
 import bmesh
@@ -139,8 +142,10 @@ def olla():
                 (rng.uniform(0, 3), rng.uniform(0, 3), rng.uniform(0, 6)), bevel=0.3)
     # cuchara de palo
     madera = B.mat("madera", "#C08A52", rough=0.6, var="#9A6838", bump=0.2)
-    B.pieza("esfera", madera, (0.35, -0.2, 0.62), (0.2, 0.13, 0.04), (0, 0, 0.6), u=24, v=12)
-    B.pieza("cubo", madera, (1.25, 0.37, 0.8), (0.95, 0.045, 0.03), (0, -0.2, 0.6), bevel=0.4)
+    cuchara = [
+        B.pieza("esfera", madera, (0.35, -0.2, 0.62), (0.2, 0.13, 0.04), (0, 0, 0.6), u=24, v=12),
+        B.pieza("cubo", madera, (1.25, 0.37, 0.8), (0.95, 0.045, 0.03), (0, -0.2, 0.6), bevel=0.4),
+    ]
     # cilantro alrededor
     B.FILL_Z = 0.0
     hoja = B.mat("cilantro", "#3E7A2A", rough=0.5)
@@ -151,13 +156,42 @@ def olla():
         B.pieza("esfera", hoja, (r * math.cos(a), r * math.sin(a), 0.01), (s, s * 0.8, 0.008), (0, 0, rng.uniform(0, 6)), u=8, v=4)
     for k, (x, y) in enumerate([(-1.8, 1.2), (-1.6, -1.5), (1.9, -1.4)]):
         B.pieza("esfera", B.mat("tomate", "#D7262E", rough=0.2), (x, y, 0.12), (0.14, 0.14, 0.12), u=16, v=10)
+    return cuchara
+
+
+def animar_cuchara(cuchara, cuadros=96):
+    """La cuchara da una vuelta completa por cuadro final: el bucle cierra sin salto."""
+    eje = bpy.data.objects.new("giro", None)
+    bpy.context.collection.objects.link(eje)
+    for o in cuchara:
+        o.parent = eje
+    sc = bpy.context.scene
+    sc.frame_start, sc.frame_end = 1, cuadros
+    sc.render.fps = 24
+    eje.rotation_euler = (0, 0, 0)
+    eje.keyframe_insert("rotation_euler", index=2, frame=1)
+    eje.rotation_euler = (0, 0, -math.tau)
+    eje.keyframe_insert("rotation_euler", index=2, frame=cuadros + 1)
+    for fc in eje.animation_data.action.fcurves if hasattr(eje.animation_data.action, "fcurves") else []:
+        for k in fc.keyframe_points:
+            k.interpolation = "LINEAR"
+    # Blender 5: las curvas viven en capas/canales del action; se fuerza interpolación lineal global.
+    try:
+        for layer in eje.animation_data.action.layers:
+            for strip in layer.strips:
+                for bag in strip.channelbags:
+                    for fc in bag.fcurves:
+                        for k in fc.keyframe_points:
+                            k.interpolation = "LINEAR"
+    except AttributeError:
+        pass
 
 
 B.limpiar()
 B._mats.clear()
 B._mallas.clear()
 B.MUESTRAS, B.RES = MUESTRAS, RES
-B.preparar("cenital" if QUE == "olla" else "tres-cuartos")
+B.preparar("cenital" if QUE.startswith("olla") else "tres-cuartos")
 cam = bpy.context.scene.camera
 if QUE == "lonchera":
     lonchera()
@@ -166,9 +200,14 @@ if QUE == "lonchera":
     cam.location = (d * math.cos(el) * math.sin(az) + 0.5, -d * math.cos(el) * math.cos(az), d * math.sin(el) + 0.6)
     cam.rotation_euler = (Vector((0.62, -0.45, 0.72)) - cam.location).to_track_quat("-Z", "Y").to_euler()
 else:
-    olla()
+    cuchara = olla()
     cam.data.lens = 50
     cam.location = (0, 0, 7.2)
+if QUE == "olla-video":
+    animar_cuchara(cuchara)
+    bpy.context.scene.render.filepath = f"{OUT}/olla-####"
+    bpy.ops.render.render(animation=True)
+    raise SystemExit(0)
 bpy.context.scene.render.filepath = f"{OUT}/{QUE}.png"
 bpy.ops.render.render(write_still=True)
 print("RENDER", bpy.context.scene.render.filepath)

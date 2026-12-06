@@ -3,6 +3,7 @@ import { href } from "@/i18n/config";
 import { getT } from "@/i18n/server";
 import { testimonios } from "@/content/testimonios";
 import { whatsappLink } from "@/lib/whatsapp";
+import { DragTrack } from "../ui/DragTrack";
 import { ArrowIcon } from "../ui/Icons";
 import Link from "next/link";
 
@@ -15,11 +16,13 @@ export async function Join() {
         <h2 id="testimonios-title" className="text-h2 text-selva" data-reveal>
           {j.testimonials}
         </h2>
-        <ul className="testimonials mt-14 grid gap-14 lg:mt-20 lg:grid-cols-3 lg:gap-8" data-testimonials>
+        <div className="mt-14 lg:mt-20">
+          <DragTrack labels={{ previous: t.a11y.previous, next: t.a11y.next, drag: t.plans.drag, region: j.testimonials }}>
+        <ul className="testimonials flex items-start gap-8 lg:gap-12" data-testimonials>
           {testimonios.map((x, i) => (
-            <li key={x.autor} className={`testimonial relative ${i === 1 ? "lg:mt-24" : ""}`} data-reveal>
+            <li key={x.autor} className={`testimonial relative w-[min(80vw,400px)] shrink-0 select-none lg:w-[36vw] lg:max-w-[540px] ${i === 1 ? "lg:mt-24" : ""}`} data-reveal>
               <div className="relative aspect-square w-[72%] overflow-hidden rounded-full bg-papel">
-                <Image src={x.imagen} alt="" fill sizes="(min-width: 1024px) 22vw, 70vw" className="object-cover" />
+                <Image src={x.imagen} alt="" fill sizes="(min-width: 1024px) 26vw, 70vw" className="pointer-events-none object-cover" draggable={false} />
               </div>
               <figure className="relative -mt-16 ml-[18%] rounded-[1.75rem] bg-papel p-6 lg:p-7">
                 <blockquote className="font-display text-[1.35rem] font-semibold leading-snug text-selva">“{x.cita[locale]}”</blockquote>
@@ -30,6 +33,8 @@ export async function Join() {
             </li>
           ))}
         </ul>
+          </DragTrack>
+        </div>
       </section>
       <section aria-labelledby="join-title" className="join-band bg-lulo px-gutter py-20 text-selva lg:py-28">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">

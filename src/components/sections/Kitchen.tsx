@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { href } from "@/i18n/config";
 import { getT } from "@/i18n/server";
 import { CtaButton } from "../ui/CtaButton";
+import { KitchenVideo } from "../ui/KitchenVideo";
 
 export async function Kitchen() {
   const { locale, t } = await getT();
@@ -32,9 +32,13 @@ export async function Kitchen() {
           </CtaButton>
         </div>
         <div className="relative flex items-center justify-center p-8 sm:p-12 lg:col-span-6">
-          <div className="kitchen-media relative aspect-square w-full max-w-[560px] overflow-hidden rounded-full bg-selva" data-kitchen-media>
-            <Image src="/img/cocina/hogao-poster.webp" alt={k.videoLabel} fill sizes="(min-width: 1024px) 40vw, 86vw" className="object-cover" />
-          </div>
+          <KitchenVideo
+            poster="/img/cocina/hogao-poster.webp"
+            mp4="/video/olla-hogao.mp4"
+            webm="/video/olla-hogao.webm"
+            label={k.videoLabel}
+            labels={{ play: t.a11y.play, pause: t.a11y.pause }}
+          />
         </div>
       </div>
     </section>
