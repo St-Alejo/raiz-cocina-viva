@@ -23,6 +23,7 @@ function usePageMotion(pathname: string) {
     const header = document.querySelector<HTMLElement>("[data-header]");
     // <Activity> mantiene montada (oculta) la ruta anterior: solo se anima lo visible.
     const visible = <T extends Element>(sel: string) => gsap.utils.toArray<T>(sel).filter((el) => el.getClientRects().length > 0);
+    const offs: (() => void)[] = [];
     const ctx = gsap.context(() => {
       // Cabecera: se oculta al bajar y vuelve al subir; tono según la sección de debajo.
       if (header) {
@@ -70,7 +71,43 @@ function usePageMotion(pathname: string) {
         });
       }
 
+      // Cobertura: pasar o enfocar una fila ilumina su zona en el mapa (también sin movimiento).
+      const rows = visible<HTMLElement>("[data-zone-row]");
+      const zonesOf = (id: string | null) =>
+        visible<SVGGElement>(".coverage-map [data-zone]").forEach((g) => {
+          const on = !id || g.dataset.zone === id;
+          gsap.to(g, { opacity: on ? 1 : 0.3, duration: reduced ? 0 : 0.35, overwrite: true });
+          const line = g.querySelector("line");
+          if (line && id && on && !reduced) gsap.fromTo(line, { strokeDashoffset: 24 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" });
+        });
+      rows.forEach((row) => {
+        const on = () => {
+          rows.forEach((r) => r.toggleAttribute("data-active", r === row));
+          zonesOf(row.dataset.zoneRow ?? null);
+        };
+        const off = () => {
+          row.removeAttribute("data-active");
+          zonesOf(null);
+        };
+        const events: [string, () => void][] = [["pointerenter", on], ["focusin", on], ["pointerleave", off], ["focusout", off]];
+        events.forEach(([e, h]) => row.addEventListener(e, h));
+        offs.push(() => {
+          events.forEach(([e, h]) => row.removeEventListener(e, h));
+          row.removeAttribute("data-active");
+        });
+      });
+
       if (reduced) return;
+
+      // Manifiesto: se enciende palabra por palabra con el scroll.
+      visible<HTMLElement>("[data-manifesto]").forEach((el) => {
+        const split = SplitText.create(el, { type: "words", wordsClass: "manifesto-word" });
+        gsap.fromTo(
+          split.words,
+          { opacity: 0.16 },
+          { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: 0.6 } },
+        );
+      });
 
       // Reveals: opacidad + desplazamiento corto; se deshacen al volver arriba.
       visible<HTMLElement>("[data-reveal]").forEach((el) => {
@@ -121,6 +158,7 @@ function usePageMotion(pathname: string) {
     return () => {
       window.clearTimeout(t);
       window.removeEventListener("load", refresh);
+      offs.forEach((off) => off());
       ctx.revert();
       if (header) gsap.set(header, { clearProps: "transform" });
     };

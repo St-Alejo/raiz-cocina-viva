@@ -26,15 +26,15 @@ export default async function CoveragePage() {
       <section aria-label={c.title} className="bg-selva px-gutter py-24 text-crema lg:py-32" data-theme="dark">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <CoverageMap title={t.coverage.mapAlt} kitchenLabel={t.coverage.kitchen} className="w-full" />
+            <CoverageMap title={t.coverage.mapAlt} kitchenLabel={t.coverage.kitchen} className="w-full lg:sticky lg:top-28" />
           </div>
           <ul className="grid gap-4 lg:col-span-7">
             {zonas.map((z) => (
-              <li key={z.id} className="rounded-[1.75rem] bg-selva-2 p-6 lg:p-8" data-zone-row={z.id}>
+              <li key={z.id} tabIndex={0} className="zone-row rounded-[1.75rem] bg-selva-2 p-6 transition-colors lg:p-8" data-zone-row={z.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h2 className="font-display text-h3 font-bold">{z.nombre}</h2>
                   <p className="font-semibold text-lulo">
-                    {c.fee} {fee(z.domicilio)} · {c.window} {z.franja}
+                    {z.domicilio === 0 ? fee(0) : `${c.fee} ${fee(z.domicilio)}`} · {c.window} {z.franja}
                   </p>
                 </div>
                 {z.nota ? <p className="mt-2 text-pitaya-clara">{z.nota[locale]}</p> : null}

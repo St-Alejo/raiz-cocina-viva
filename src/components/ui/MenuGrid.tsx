@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { gsap, loadFlip, prefersReducedMotion, setupGsap } from "@/lib/gsap";
 import { PlatoArt } from "./PlatoArt";
 import { ChatIcon } from "./Icons";
 
@@ -24,10 +25,58 @@ type Labels = { search: string; empty: string; order: string; newTab: string; re
 export function MenuGrid({ dishes, categories, labels }: { dishes: MenuDish[]; categories: { id: string; label: string }[]; labels: Labels }) {
   const [cat, setCat] = useState("todos");
   const [query, setQuery] = useState("");
-  const visible = useMemo(() => {
+  const shown = useMemo(() => {
     const q = query.trim().toLocaleLowerCase();
-    return dishes.filter((d) => (cat === "todos" || d.category === cat) && (!q || `${d.name} ${d.description}`.toLocaleLowerCase().includes(q)));
+    return new Set(dishes.filter((d) => (cat === "todos" || d.category === cat) && (!q || `${d.name} ${d.description}`.toLocaleLowerCase().includes(q))).map((d) => d.id));
   }, [dishes, cat, query]);
+  const count = shown.size;
+  const list = useRef<HTMLUListElement>(null);
+  // Estado Flip capturado justo antes de cambiar el filtro; el efecto lo anima tras el render.
+  const pending = useRef<unknown>(null);
+  const flipRef = useRef<Awaited<ReturnType<typeof loadFlip>> | null>(null);
+
+  useLayoutEffect(() => {
+    setupGsap();
+    if (prefersReducedMotion()) return;
+    let alive = true;
+    void loadFlip().then((F) => {
+      if (alive) flipRef.current = F;
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const capture = () => {
+    const F = flipRef.current;
+    const ul = list.current;
+    if (!F || !ul) return;
+    pending.current = F.getState(ul.querySelectorAll(".dish-item"));
+  };
+  const change = (fn: () => void) => {
+    capture();
+    fn();
+  };
+
+  useLayoutEffect(() => {
+    const F = flipRef.current;
+    const state = pending.current as Parameters<NonNullable<typeof F>["from"]>[0] | null;
+    pending.current = null;
+    if (!F || !state || !list.current) return;
+    const tl = F.from(state, {
+      targets: list.current.querySelectorAll(".dish-item"),
+      duration: 0.6,
+      ease: "raiz",
+      absoluteOnLeave: true,
+      nested: false,
+      stagger: 0.02,
+      onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, scale: 0.86 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "raiz", delay: 0.12 }),
+      onLeave: (els) => gsap.to(els, { autoAlpha: 0, scale: 0.86, duration: 0.3 }),
+    });
+    return () => {
+      tl.progress(1).kill();
+    };
+  }, [shown]);
 
   return (
     <div className="px-gutter pb-24 lg:pb-36" data-menu-grid>
@@ -38,7 +87,7 @@ export function MenuGrid({ dishes, categories, labels }: { dishes: MenuDish[]; c
               key={c.id}
               type="button"
               aria-pressed={cat === c.id}
-              onClick={() => setCat(c.id)}
+              onClick={() => change(() => setCat(c.id))}
               className="min-h-12 shrink-0 rounded-full border-2 border-selva px-5 font-semibold text-selva aria-pressed:bg-selva aria-pressed:text-crema"
               data-filter={c.id}
             >
@@ -51,7 +100,10 @@ export function MenuGrid({ dishes, categories, labels }: { dishes: MenuDish[]; c
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              const v = e.target.value;
+              change(() => setQuery(v));
+            }}
             placeholder={labels.search}
             className="h-12 w-full rounded-full border-2 border-selva bg-papel px-5 text-tinta placeholder:text-tinta-suave"
             data-menu-search
@@ -59,14 +111,19 @@ export function MenuGrid({ dishes, categories, labels }: { dishes: MenuDish[]; c
         </label>
       </div>
       <p className="mt-6 font-semibold text-tinta-suave" aria-live="polite" data-menu-count>
-        {labels.results[visible.length] ?? `${visible.length}`}
+        {labels.results[count] ?? `${count}`}
       </p>
-      {visible.length === 0 ? (
-        <p className="mt-10 text-lead">{labels.empty}</p>
-      ) : (
-        <ul className="mt-8 grid gap-x-8 gap-y-6 md:grid-cols-2">
-          {visible.map((d) => (
-            <li key={d.id} className="menu-item flex gap-5 rounded-[1.75rem] bg-papel p-5 sm:p-6" data-dish={d.id} data-category={d.category}>
+      {count === 0 ? <p className="mt-10 text-lead">{labels.empty}</p> : null}
+      <ul ref={list} className="mt-8 grid gap-x-8 gap-y-6 md:grid-cols-2">
+          {dishes.map((d) => (
+            <li
+              key={d.id}
+              hidden={!shown.has(d.id)}
+              className="dish-item flex gap-5 rounded-[1.75rem] bg-papel p-5 sm:p-6"
+              data-dish={d.id}
+              data-category={d.category}
+              data-flip-id={d.id}
+            >
               <span className="relative size-24 shrink-0 overflow-hidden rounded-full sm:size-32">
                 {d.image ? (
                   <Image src={d.image} alt="" fill sizes="128px" className="object-cover" />
@@ -96,8 +153,7 @@ export function MenuGrid({ dishes, categories, labels }: { dishes: MenuDish[]; c
               </div>
             </li>
           ))}
-        </ul>
-      )}
+      </ul>
     </div>
   );
 }

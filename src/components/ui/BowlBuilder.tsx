@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { gsap, prefersReducedMotion, setupGsap } from "@/lib/gsap";
 import { ChatIcon } from "./Icons";
 
 export type BuilderOption = { id: string; name: string; price: number; priceLabel: string; kcal: number; color: string };
@@ -51,6 +52,36 @@ export function BowlBuilder({ steps, basePrice, labels, phone }: { steps: Builde
     .join("\n");
   const text = labels.template.replace("{lines}", lines).replace("{price}", cop(price)).replace("{kcal}", String(kcal));
   const wa = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+  // Cada ingrediente nuevo cae dentro del bowl y rebota; el total late al cambiar.
+  const bowl = useRef<HTMLDivElement>(null);
+  const priceEl = useRef<HTMLSpanElement>(null);
+  const seen = useRef<Set<string>>(new Set());
+  const firstPrice = useRef(true);
+  useLayoutEffect(() => {
+    const ids = new Set(chosen.map((c) => c.opt.id));
+    const root = bowl.current;
+    if (root && !prefersReducedMotion()) {
+      setupGsap();
+      root.querySelectorAll<HTMLElement>("[data-piece]").forEach((el, i) => {
+        if (seen.current.has(el.dataset.piece!)) return;
+        gsap.fromTo(
+          el,
+          { yPercent: -320, rotation: -50 + (i % 3) * 40, autoAlpha: 0 },
+          { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 0.9, ease: "bounce.out", overwrite: true },
+        );
+      });
+    }
+    seen.current = ids;
+  }, [chosen]);
+  useLayoutEffect(() => {
+    if (firstPrice.current) {
+      firstPrice.current = false;
+      return;
+    }
+    if (!priceEl.current || prefersReducedMotion()) return;
+    gsap.fromTo(priceEl.current, { scale: 1.18 }, { scale: 1, duration: 0.5, ease: "back.out(2)", overwrite: true });
+  }, [price]);
 
   return (
     <div className="grid gap-12 px-gutter pb-24 lg:grid-cols-12 lg:pb-36" data-builder>
@@ -103,16 +134,18 @@ export function BowlBuilder({ steps, basePrice, labels, phone }: { steps: Builde
       <aside className="lg:col-span-5" aria-label={labels.summary}>
         <div className="sticky top-28 rounded-[2rem] bg-selva p-7 text-crema lg:p-9">
           <h2 className="font-display text-h3 font-bold">{labels.summary}</h2>
-          <div className="relative mx-auto mt-8 aspect-square w-full max-w-[320px]" aria-hidden="true">
+          <div ref={bowl} className="relative mx-auto mt-8 aspect-square w-full max-w-[320px]" aria-hidden="true" data-builder-bowl>
             <div className="absolute inset-0 rounded-full bg-[#F3EDE0]" />
             <div className="absolute inset-[7%] rounded-full bg-[#3F6B23]" />
+            <div className="absolute inset-[7%] rounded-full shadow-[inset_0_14px_0_rgba(16,36,26,0.25)]" />
             {chosen.map((c, i) => {
               const a = (i / Math.max(chosen.length, 1)) * Math.PI * 2;
               const r = chosen.length === 1 ? 0 : 26;
               return (
                 <span
                   key={c.opt.id}
-                  className="builder-piece absolute size-[30%] rounded-full border-4 border-[#3F6B23]"
+                  className="builder-piece absolute size-[30%] rounded-full border-4 border-[#3F6B23] motion-safe:transition-[left,top] motion-safe:duration-500 motion-safe:ease-out"
+                  data-piece={c.opt.id}
                   style={{ background: c.opt.color, left: `${35 + r * Math.cos(a)}%`, top: `${35 + r * Math.sin(a)}%` }}
                 />
               );
@@ -135,7 +168,7 @@ export function BowlBuilder({ steps, basePrice, labels, phone }: { steps: Builde
             )}
             <p className="mt-6 flex items-baseline justify-between border-t-2 border-selva-2 pt-4">
               <span className="font-semibold">{labels.total}</span>
-              <span className="font-display text-4xl font-bold text-lulo" data-builder-price>
+              <span ref={priceEl} className="inline-block origin-right font-display text-4xl font-bold text-lulo" data-builder-price>
                 {cop(price)}
               </span>
             </p>
