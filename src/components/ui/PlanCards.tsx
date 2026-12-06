@@ -2,7 +2,12 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Draggable, gsap, prefersReducedMotion, setupGsap } from "@/lib/gsap";
+import {
+  gsap,
+  loadDraggable,
+  prefersReducedMotion,
+  setupGsap,
+} from "@/lib/gsap";
 import { ArrowIcon, ChatIcon } from "./Icons";
 
 export type PlanCard = {
@@ -18,7 +23,13 @@ export type PlanCard = {
   href: string;
 };
 
-type Labels = { choose: string; previous: string; next: string; drag: string; newTab: string };
+type Labels = {
+  choose: string;
+  previous: string;
+  next: string;
+  drag: string;
+  newTab: string;
+};
 
 /** Separación entre cartas, en % del ancho de una carta (§4.5). */
 const SPREAD = 56;
@@ -37,7 +48,13 @@ function cardStyle(offset: number) {
  * Abanico de planes: la carta activa al frente y sus vecinas a ±56 %. Se arrastra (ratón o táctil),
  * se cambia con los botones o con ←/→, y al enfocar una carta vecina con Tab pasa al frente.
  */
-export function PlanCards({ cards, labels }: { cards: PlanCard[]; labels: Labels }) {
+export function PlanCards({
+  cards,
+  labels,
+}: {
+  cards: PlanCard[];
+  labels: Labels;
+}) {
   const [active, setActive] = useState(1);
   const stage = useRef<HTMLDivElement>(null);
   const items = useRef<(HTMLLIElement | null)[]>([]);
@@ -78,35 +95,49 @@ export function PlanCards({ cards, labels }: { cards: PlanCard[]; labels: Labels
     const proxy = document.createElement("div");
     let start = 0;
     let width = 1;
-    const [drag] = Draggable.create(proxy, {
-      type: "x",
-      trigger: el,
-      dragClickables: true,
-      minimumMovement: 6,
-      onPress() {
-        gsap.killTweensOf(pos.current);
-        start = pos.current.value;
-        width = (items.current[0]?.offsetWidth ?? 400) * (SPREAD / 100);
-        gsap.set(proxy, { x: 0 });
-      },
-      onDrag() {
-        const raw = start - this.x / width;
-        // Resistencia elástica más allá de los extremos.
-        const v = raw < 0 ? raw * 0.3 : raw > last ? last + (raw - last) * 0.3 : raw;
-        pos.current.value = v;
-        paint(v);
-      },
-      onRelease() {
-        const target = Math.round(gsap.utils.clamp(0, last, pos.current.value));
-        if (target === activeRef.current) {
-          // Mismo índice: React no re-renderiza, así que se recoloca aquí.
-          gsap.to(pos.current, { value: target, duration: 0.8, ease: "back.out(1.4)", onUpdate: () => paint(pos.current.value) });
-        } else setActive(target);
-      },
+    let drag: { kill: () => void } | null = null;
+    let cancelled = false;
+    void loadDraggable().then((Draggable) => {
+      if (cancelled) return;
+      [drag] = Draggable.create(proxy, {
+        type: "x",
+        trigger: el,
+        dragClickables: true,
+        minimumMovement: 6,
+        onPress() {
+          gsap.killTweensOf(pos.current);
+          start = pos.current.value;
+          width = (items.current[0]?.offsetWidth ?? 400) * (SPREAD / 100);
+          gsap.set(proxy, { x: 0 });
+        },
+        onDrag() {
+          const raw = start - this.x / width;
+          // Resistencia elástica más allá de los extremos.
+          const v =
+            raw < 0 ? raw * 0.3 : raw > last ? last + (raw - last) * 0.3 : raw;
+          pos.current.value = v;
+          paint(v);
+        },
+        onRelease() {
+          const target = Math.round(
+            gsap.utils.clamp(0, last, pos.current.value),
+          );
+          if (target === activeRef.current) {
+            // Mismo índice: React no re-renderiza, así que se recoloca aquí.
+            gsap.to(pos.current, {
+              value: target,
+              duration: 0.8,
+              ease: "back.out(1.4)",
+              onUpdate: () => paint(pos.current.value),
+            });
+          } else setActive(target);
+        },
+      });
+      el.dataset.dragReady = "true";
     });
-    el.dataset.dragReady = "true";
     return () => {
-      drag.kill();
+      cancelled = true;
+      drag?.kill();
       delete el.dataset.dragReady;
     };
   }, [last]);
@@ -114,7 +145,10 @@ export function PlanCards({ cards, labels }: { cards: PlanCard[]; labels: Labels
   const go = (to: number) => setActive(gsap.utils.clamp(0, last, to));
 
   return (
-    <div className="plan-cards -mx-gutter mt-14 px-gutter [overflow-x:clip] lg:mt-20" data-plan-cards>
+    <div
+      className="plan-cards -mx-gutter mt-14 px-gutter [overflow-x:clip] lg:mt-20"
+      data-plan-cards
+    >
       <div
         ref={stage}
         role="group"
@@ -144,23 +178,44 @@ export function PlanCards({ cards, labels }: { cards: PlanCard[]; labels: Labels
               onFocus={() => i !== active && setActive(i)}
               onClick={() => i !== active && setActive(i)}
               className="plan-card relative col-start-1 row-start-1 flex w-[min(84vw,430px)] flex-col overflow-hidden rounded-[2rem] p-7 will-change-transform lg:p-9"
-              style={{ background: c.background, color: c.ink, ...cardStyle(i - 1) }}
+              style={{
+                background: c.background,
+                color: c.ink,
+                ...cardStyle(i - 1),
+              }}
             >
               <div className="flex items-start justify-between gap-4">
-                <h3 className="font-display text-[clamp(2.4rem,1.6rem+2.4vw,3.6rem)] font-extrabold leading-[0.95] tracking-tight">{c.name}</h3>
-                <span className="relative -mr-14 -mt-14 size-40 shrink-0 overflow-hidden rounded-full lg:size-44" aria-hidden="true">
-                  <Image src={c.image} alt="" fill sizes="176px" className="pointer-events-none object-cover" draggable={false} />
+                <h3 className="font-display text-[clamp(2.4rem,1.6rem+2.4vw,3.6rem)] font-extrabold leading-[0.95] tracking-tight">
+                  {c.name}
+                </h3>
+                <span
+                  className="relative -mr-14 -mt-14 size-40 shrink-0 overflow-hidden rounded-full lg:size-44"
+                  aria-hidden="true"
+                >
+                  <Image
+                    src={c.image}
+                    alt=""
+                    fill
+                    sizes="176px"
+                    className="pointer-events-none object-cover"
+                    draggable={false}
+                  />
                 </span>
               </div>
               <p className="mt-2 text-lead font-semibold">{c.summary}</p>
               <p className="mt-8 font-display text-[clamp(2.2rem,1.6rem+1.8vw,3.2rem)] font-bold leading-none">
                 {c.price}
-                <span className="ml-1 text-base font-semibold">{c.perWeek}</span>
+                <span className="ml-1 text-base font-semibold">
+                  {c.perWeek}
+                </span>
               </p>
               <ul className="mt-8 flex flex-1 flex-col gap-3">
                 {c.includes.map((x) => (
                   <li key={x} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-[0.45em] size-2.5 shrink-0 rounded-full bg-current" />
+                    <span
+                      aria-hidden="true"
+                      className="mt-[0.45em] size-2.5 shrink-0 rounded-full bg-current"
+                    />
                     <span>{x}</span>
                   </li>
                 ))}
@@ -178,7 +233,10 @@ export function PlanCards({ cards, labels }: { cards: PlanCard[]; labels: Labels
               >
                 {labels.choose}
                 <span className="sr-only"> {labels.newTab}</span>
-                <span className="grid size-10 place-items-center rounded-full" style={{ background: c.ink, color: c.background }}>
+                <span
+                  className="grid size-10 place-items-center rounded-full"
+                  style={{ background: c.ink, color: c.background }}
+                >
                   <ChatIcon className="size-5" />
                 </span>
               </a>
@@ -198,9 +256,15 @@ export function PlanCards({ cards, labels }: { cards: PlanCard[]; labels: Labels
         >
           <ArrowIcon className="size-5" dir="left" />
         </button>
-        <p className="min-w-40 text-center text-sm font-semibold text-tinta-suave" aria-live="polite">
+        <p
+          className="min-w-40 text-center text-sm font-semibold text-tinta-suave"
+          aria-live="polite"
+        >
           {cards[active].name} · {active + 1} / {cards.length}
-          <span className="ml-2 hidden font-normal lg:inline" aria-hidden="true">
+          <span
+            className="ml-2 hidden font-normal lg:inline"
+            aria-hidden="true"
+          >
             ← {labels.drag} →
           </span>
         </p>

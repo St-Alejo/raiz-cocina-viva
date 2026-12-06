@@ -5,6 +5,7 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { CtaButton } from "../ui/CtaButton";
 import { ArrowIcon } from "../ui/Icons";
 import Link from "next/link";
+import { Lazy3D } from "../three/Lazy3D";
 
 export async function Hero() {
   const { locale, t } = await getT();
@@ -32,8 +33,9 @@ export async function Hero() {
               fill
               priority
               sizes="(min-width: 1024px) 40vw, 86vw"
-              className="object-contain"
+              className="three-fallback object-contain"
             />
+            <Lazy3D scene="bowl" />
             {chips.map((c) => (
               <span key={c.label} className={`hero-chip absolute ${c.pos} rounded-full bg-papel px-4 py-2 text-sm font-semibold text-selva sm:text-[0.95rem]`}>
                 {c.label}

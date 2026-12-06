@@ -21,7 +21,11 @@ export default defineConfig({
         timeout: 120_000,
       },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1440, height: 900 } } },
+    {
+      name: "desktop",
+      // Chrome sin GPU solo ofrece WebGL por software con este flag (escenas 3D en CI).
+      use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1440, height: 900 }, launchOptions: { args: ["--enable-unsafe-swiftshader"] } },
+    },
     { name: "tablet", use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 768, height: 1024 }, hasTouch: true } },
     { name: "mobile", use: { ...devices["Pixel 7"], ...chrome, viewport: { width: 390, height: 844 } } },
     {

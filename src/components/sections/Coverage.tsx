@@ -5,6 +5,7 @@ import { formatCOP } from "@/lib/format";
 import { whatsappLink } from "@/lib/whatsapp";
 import { CoverageMap } from "../ui/CoverageMap";
 import { CtaButton } from "../ui/CtaButton";
+import { Lazy3D } from "../three/Lazy3D";
 
 export async function Coverage() {
   const { locale, t } = await getT();
@@ -21,7 +22,7 @@ export async function Coverage() {
           </p>
           <ul className="mt-12 grid gap-3 sm:grid-cols-2" data-reveal="stagger" data-zone-list>
             {zonas.map((z) => (
-              <li key={z.id} data-zone-card={z.id} className="rounded-[1.75rem] bg-selva-2 p-6">
+              <li key={z.id} data-zone-card={z.id} tabIndex={0} className="zone-card rounded-[1.75rem] bg-selva-2 p-6">
                 <p className="font-display text-[1.6rem] font-bold leading-tight text-crema">{z.nombre}</p>
                 <p className="mt-3 font-semibold text-lulo">{z.domicilio === 0 ? c.free : `${c.delivery} ${formatCOP(z.domicilio)}`}</p>
                 <p className="mt-1 text-niebla">{z.nota ? z.nota[locale] : `${c.arrives} ${z.franja}`}</p>
@@ -30,8 +31,9 @@ export async function Coverage() {
           </ul>
         </div>
         <div className="lg:col-span-6" data-reveal>
-          <div className="coverage-stage relative mx-auto aspect-square w-full max-w-[640px]">
-            <CoverageMap title={c.mapAlt} kitchenLabel={c.kitchen} className="h-full w-full" />
+          <div className="coverage-stage relative mx-auto aspect-square w-full max-w-[640px] lg:sticky lg:top-28">
+            <CoverageMap title={c.mapAlt} kitchenLabel={c.kitchen} className="three-fallback h-full w-full" />
+            <Lazy3D scene="city" className="overflow-hidden rounded-[2rem]" />
           </div>
         </div>
       </div>

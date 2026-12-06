@@ -507,3 +507,25 @@ de la escena) para poder afirmar sobre animaciones sin depender de píxeles.
 - **Número de WhatsApp:** se usará uno ficticio; si Steven quiere que los CTA lleven a su número real de la
   agencia, hay que indicarlo antes de la fase 6.
 - **Nombre del repo:** propuesta `raiz-cocina-viva` (público). Confirmar cuenta/organización de GitHub.
+
+## 12. Desviaciones durante la ejecución
+
+| Plan | Lo hecho | Motivo |
+|---|---|---|
+| `next-intl` | i18n nativo: diccionarios tipados `src/i18n/dictionaries/{es,en}.ts`, `next/root-params`, slugs EN con `rewrites` + `redirects`, cookie `RAIZ_LOCALE` | Next 16 con `cacheComponents` y raíz en `app/[locale]`; menos JS y sin middleware de la librería |
+| Fraunces en titulares | Bricolage Grotesque + Instrument Sans | Dirección «one-motif» (el disco del bowl visto desde arriba); una serif editorial competía con el motivo |
+| Chips y tarjetas de vidrio | Campos planos crema/selva, sin glass, degradados ni sombras | Estilo de la casa (design-taste-frontend) |
+| Borde degradado lima en la carta activa | Rebote y escala; sin degradado | Igual que arriba |
+| Auto-scroll de Lenis tras el hero | Sin auto-scroll | Provocaba saltos al volver arriba; el pin + scrub basta |
+| Telón de intro a pantalla completa | Telón circular solo sobre el disco del hero, con respaldo CSS a los 3 s | No tapa el LCP (titular y texto visibles desde el primer pintado) |
+| Un `<Canvas>` fijo con `<View>` por escena | Un `<Canvas>` por escena (`Lazy3D` + `next/dynamic`), montado a ≤ 150 vh, `frameloop` en pausa fuera de vista | Más robusto con Lenis, pins y `<Activity>` (rutas ocultas montadas); cada escena tiene su respaldo en el HTML |
+| Mapa: contenedor de 400 vh con sticky | Mapa `sticky` junto a las tarjetas; el scroll recorre vista general + 4 zonas y el ratón/foco en una tarjeta lleva la cámara a su zona | Las tarjetas siguen siendo la lista accesible y la sección no crea pantallas vacías |
+| Clip de cocina generado con IA | Bucle propio renderizado en Blender (olla de hogao, 4 s, MP4 103 KB / WebM 82 KB) | Sin créditos externos; control total del encuadre |
+| JS inicial ≤ 180 KB gzip | 249 KB gzip sin three (React DOM + Next 16 ya suman ~150 KB); Draggable, Inertia y Flip se cargan bajo demanda | El objetivo era irreal con el framework actual; el criterio que manda es Lighthouse móvil ≥ 80 |
+| `PageMotion` en el layout | Dentro de cada página | Si GSAP toca el DOM antes de hidratar la página, React lanza el error #418 |
+
+## Estado
+
+- **Hecho:** fases 0–5 con commit y pruebas en verde (`5ac1316`, `23b895a`, `e3878fe`, `e829ffe`, `9595248` y el de la fase 5).
+- **En curso:** fase 6 (páginas internas vivas).
+- **Siguiente:** fase 7 (SEO, axe, Lighthouse móvil), 8 (GitHub + Vercel + README).

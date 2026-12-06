@@ -220,3 +220,12 @@ html[data-menu-open] { overflow: hidden; }
 
 .reveal-line { padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .site-header { will-change: transform; }
+
+/* 3D: el respaldo (imagen o SVG del HTML) se funde cuando la escena está lista */
+.three-canvas { opacity: 0; transition: opacity 0.8s var(--ease-raiz, ease); }
+[data-3d="ready"] .three-canvas { opacity: 1; }
+.three-fallback { transition: opacity 0.6s ease 0.2s; }
+[data-3d="ready"] > .three-fallback { opacity: 0; }
+.zone-card { transition: background-color 0.3s ease, box-shadow 0.3s ease; }
+.zone-card[data-active] { background: #2E6B3C; box-shadow: inset 0 0 0 2px #D4E445; }
+.zone-card:focus-visible { outline: 3px solid #D4E445; outline-offset: 3px; }
