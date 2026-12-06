@@ -134,6 +134,10 @@ test.describe("scroll y estructura", () => {
       await expect(page.locator("#fresco .seq-poster-still img")).toBeVisible();
       return;
     }
+    // Los fotogramas esperan a la primera interacción; antes solo se ve el póster.
+    await page.waitForTimeout(600);
+    await expect(hero).not.toHaveAttribute("data-seq-live", "");
+    await page.keyboard.press("Shift");
     await expect(hero).toHaveAttribute("data-seq-live", "", { timeout: 8000 });
     expect(Number(await hero.getAttribute("data-seq-frame"))).toBe(0);
     await page.evaluate(() => {

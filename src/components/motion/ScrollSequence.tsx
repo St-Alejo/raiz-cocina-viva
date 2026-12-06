@@ -76,6 +76,9 @@ export function ScrollSequence({ name, poster, landscapeOnly, length, segments =
     let gctx: gsap.Context | undefined;
     let ext = "webp";
     let pad = 4;
+    const waitEvents = ["scroll", "wheel", "pointerdown", "touchstart", "keydown"] as const;
+    let interacted = window.scrollY > 0;
+    let stopWaiting = () => {};
 
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -157,6 +160,7 @@ export function ScrollSequence({ name, poster, landscapeOnly, length, segments =
       }
     };
     const loadAll = () => {
+      queue.push(0);
       for (const step of [8, 4, 1]) for (let i = 0; i < total; i += step) queue.push(i);
       queue.push(total - 1);
       pump();
@@ -213,38 +217,63 @@ export function ScrollSequence({ name, poster, landscapeOnly, length, segments =
     };
 
     const ro = new ResizeObserver(size);
-    fetch(`/seq/${name}/manifest.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((m) => {
-        if (!alive) return;
-        ({ frames: total, ext, pad } = readManifest(m, orient));
-        if (!total) throw new Error("manifest sin fotogramas");
-        el.dataset.seqFrames = String(total);
-        el.dataset.seqFrame = "0";
-        ro.observe(stage);
-        size();
-        build();
-        // El primer fotograma enseguida; el resto cuando la sección se acerca.
-        queue.push(0);
-        pump();
-        io = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((e) => e.isIntersecting)) {
-              io?.disconnect();
-              loadAll();
-            }
-          },
-          { rootMargin: "150% 0px" },
-        );
-        io.observe(el);
-      })
-      .catch(() => {
-        // Sin secuencia: queda el póster y las capas visibles.
-        el.setAttribute("data-seq-static", "");
-      });
+    // Nada se monta hasta que la sección está cerca (el héroe, enseguida; la cobertura, al acercarse).
+    // Los fotogramas, ni siquiera el primero, se piden antes de que la persona interactúe (scroll, toque
+    // o tecla): el póster cubre la vista y la carga de la página no compite con decenas de imágenes.
+    let near = false;
+    let started = false;
+    let ready = false;
+    let loading = false;
+    const go = () => {
+      if (!near) return;
+      if (!started) {
+        started = true;
+        start();
+      }
+      if (ready && interacted && !loading) {
+        loading = true;
+        io?.disconnect();
+        stopWaiting();
+        loadAll();
+      }
+    };
+    const onInteract = () => {
+      interacted = true;
+      go();
+    };
+    const start = () =>
+      fetch(`/seq/${name}/manifest.json`)
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((m) => {
+          if (!alive) return;
+          ({ frames: total, ext, pad } = readManifest(m, orient));
+          if (!total) throw new Error("manifest sin fotogramas");
+          el.dataset.seqFrames = String(total);
+          el.dataset.seqFrame = "0";
+          ro.observe(stage);
+          size();
+          build();
+          ready = true;
+          go();
+        })
+        .catch(() => {
+          // Sin secuencia: queda el póster y las capas visibles.
+          el.setAttribute("data-seq-static", "");
+        });
+    waitEvents.forEach((e) => window.addEventListener(e, onInteract, { passive: true }));
+    stopWaiting = () => waitEvents.forEach((e) => window.removeEventListener(e, onInteract));
+    io = new IntersectionObserver(
+      (entries) => {
+        near = entries.some((e) => e.isIntersecting);
+        go();
+      },
+      { rootMargin: "150% 0px" },
+    );
+    io.observe(el);
 
     return () => {
       alive = false;
+      stopWaiting();
       queue.length = 0;
       io?.disconnect();
       ro.disconnect();
