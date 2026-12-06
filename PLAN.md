@@ -526,7 +526,7 @@ de la escena) para poder afirmar sobre animaciones sin depender de píxeles.
 
 ## Estado
 
-- **Fases 0–7 terminadas** (commits por fase). Suite E2E: 101 pruebas en 5 proyectos (escritorio, tablet,
+- **Fases 0–8 terminadas** (commits por fase). Suite E2E: 101 pruebas en 5 proyectos (escritorio, tablet,
   móvil, reduced-motion, sin WebGL), verde dos veces seguidas. Lighthouse móvil en local: Performance 99–100,
   Accesibilidad 100, Buenas prácticas 100, SEO 100 en las páginas medidas (portada, menú, planes, FAQ, EN).
 - Fase 7: OG 1200×630 por idioma (`assets-src/og.mjs`), sitemap con hreflang, robots, manifest, iconos;
@@ -536,4 +536,8 @@ de la escena) para poder afirmar sobre animaciones sin depender de píxeles.
 - Inspector del taste-skill: quedan avisos de estilo que se defienden (titular del manifiesto de origen
   largo a propósito, crema de marca, pin del héroe leído como «texto cubierto», etiquetas de etapas ocultas
   hasta pasar el ratón). El manifiesto de «Nosotros» arranca atenuado (contraste bajo hasta el scroll).
-- **Siguiente:** fase 8 (GitHub + Vercel + verificación en vivo + README).
+- Fase 8: repo público https://github.com/St-Alejo/raiz-cocina-viva · demo https://25-raiz-cocina-viva.vercel.app
+  (proyecto de Vercel `25-raiz-cocina-viva`, desplegado con `npx vercel --prod`, sin integración Git).
+  En vivo: 101/101 E2E dos veces; Lighthouse móvil 97–100 / 96–100 / 100 / 100. README con capturas propias.
+- **Pendiente (opcional):** conectar el repo a Vercel para despliegues automáticos; el manifiesto de
+  «Nosotros» baja Accesibilidad a 96 mientras está atenuado.
