@@ -11,8 +11,6 @@ export async function BowlShowcase() {
     name: b.nombre[locale],
     price: formatCOP(b.precio),
     kcal: `${formatNumber(b.kcal, locale)} kcal`,
-    disc: b.disco,
-    ink: b.tinta,
     image: b.imagen,
     alt: b.alt[locale],
     count: t.bowl.count(i + 1, vitrina.length),
@@ -20,7 +18,7 @@ export async function BowlShowcase() {
     href: whatsappLink(t.bowl.whatsappText(b.nombre[locale], formatCOP(b.precio))),
   }));
   return (
-    <section id="bowl" data-stage="5" aria-labelledby="bowl-title" className="overflow-hidden bg-papel px-gutter py-24 lg:py-36">
+    <section id="bowl" aria-labelledby="bowl-title" className="stage-dark overflow-hidden px-gutter py-24 text-crema lg:py-36" data-theme="dark">
       <BowlStage
         bowls={bowls}
         title={t.bowl.title}

@@ -29,6 +29,7 @@ export const menu: Plato[] = [
   {
     id: "lulo-lima",
     nombre: { es: "Bowl Lulo-Lima", en: "Lulo-Lime Bowl" },
+    imagen: "/img/platos/lulo-lima.webp",
     descripcion: {
       es: "Pollo a la plancha, quinoa de Nariño, aguacate Hass y vinagreta de lulo.",
       en: "Grilled chicken, Nariño quinoa, Hass avocado and lulo vinaigrette.",
@@ -38,39 +39,39 @@ export const menu: Plato[] = [
     kcal: 610,
     macros: { proteina: 42, carbohidratos: 58, grasa: 22 },
     colores: ["#E9C46A", "#B5763C", "#5E8C31", "#F4C534", "#C4245E"],
-    imagen: "/img/platos/lulo-lima.webp",
   },
   {
     id: "paisa-ligero",
     nombre: { es: "Bowl Paisa Ligero", en: "Light Paisa Bowl" },
+    imagen: "/img/platos/paisa-ligero.webp",
     descripcion: {
-      es: "Fríjol cargamanto, arroz integral, maduro asado, hogao y chicharrón de garbanzo.",
-      en: "Cargamanto beans, brown rice, roasted plantain, hogao and crispy chickpeas.",
+      es: "Carne desmechada, fríjol cargamanto, arroz integral, maduro asado, aguacate, arepa y hogao.",
+      en: "Shredded beef, cargamanto beans, brown rice, roasted plantain, avocado, arepa and hogao.",
     },
-    categoria: "vegano",
+    categoria: "res",
     precio: 26900,
     kcal: 680,
-    macros: { proteina: 24, carbohidratos: 96, grasa: 18 },
+    macros: { proteina: 36, carbohidratos: 88, grasa: 20 },
     colores: ["#7A2E22", "#C9A46A", "#E39B2D", "#C0392B", "#D9A441"],
-    imagen: "/img/platos/paisa-ligero.webp",
   },
   {
     id: "pacifico",
     nombre: { es: "Bowl Pacífico", en: "Pacific Bowl" },
+    imagen: "/img/platos/pacifico.webp",
     descripcion: {
-      es: "Trucha de Santa Elena, arroz de coco, mango biche y ají dulce.",
-      en: "Santa Elena trout, coconut rice, green mango and sweet chili.",
+      es: "Pescado blanco a la plancha, arroz de coco, patacón, repollo morado y mango biche.",
+      en: "Grilled white fish, coconut rice, patacón, red cabbage and green mango.",
     },
     categoria: "pescado",
     precio: 32900,
     kcal: 590,
     macros: { proteina: 38, carbohidratos: 62, grasa: 19 },
     colores: ["#F08A5D", "#F3EBD3", "#A8C256", "#E63946", "#4F7A28"],
-    imagen: "/img/platos/pacifico.webp",
   },
   {
     id: "res-hogao",
     nombre: { es: "Bowl Res al Hogao", en: "Beef & Hogao Bowl" },
+    imagen: "/img/platos/res-hogao.webp",
     descripcion: {
       es: "Res desmechada al hogao, papa criolla, ensalada de repollo y aguacate.",
       en: "Shredded beef in hogao, creole potatoes, cabbage slaw and avocado.",
@@ -80,11 +81,11 @@ export const menu: Plato[] = [
     kcal: 640,
     macros: { proteina: 40, carbohidratos: 52, grasa: 26 },
     colores: ["#8B3A2B", "#F2C14E", "#B8D8A8", "#5E8C31", "#C0392B"],
-    imagen: "/img/platos/res-hogao.webp",
   },
   {
     id: "wrap-pollo",
     nombre: { es: "Wrap de Pollo y Aguacate", en: "Chicken & Avocado Wrap" },
+    imagen: "/img/platos/wrap-pollo.webp",
     descripcion: {
       es: "Tortilla integral, pollo, aguacate, lechuga, tomate y salsa de yogur con cilantro.",
       en: "Wholewheat tortilla, chicken, avocado, lettuce, tomato and cilantro yogurt.",
@@ -98,6 +99,7 @@ export const menu: Plato[] = [
   {
     id: "wrap-garbanzo",
     nombre: { es: "Wrap de Garbanzo", en: "Chickpea Wrap" },
+    imagen: "/img/platos/wrap-garbanzo.webp",
     descripcion: {
       es: "Garbanzo asado con comino, hummus de ahuyama, espinaca y cebolla encurtida.",
       en: "Cumin-roasted chickpeas, squash hummus, spinach and pickled onion.",
@@ -111,6 +113,7 @@ export const menu: Plato[] = [
   {
     id: "posta-yuca",
     nombre: { es: "Posta Ligera con Yuca", en: "Lean Pot Roast with Cassava" },
+    imagen: "/img/platos/posta-yuca.webp",
     descripcion: {
       es: "Posta de res en salsa de panela y café, yuca al vapor y ensalada de la huerta.",
       en: "Beef pot roast in panela-coffee sauce, steamed cassava and garden salad.",
@@ -124,6 +127,7 @@ export const menu: Plato[] = [
   {
     id: "tilapia-patacon",
     nombre: { es: "Tilapia con Patacón Horneado", en: "Tilapia with Baked Patacón" },
+    imagen: "/img/platos/tilapia-patacon.webp",
     descripcion: {
       es: "Tilapia al ajillo, patacón horneado, arroz con cilantro y limón.",
       en: "Garlic tilapia, baked patacón, cilantro-lime rice.",
@@ -137,6 +141,7 @@ export const menu: Plato[] = [
   {
     id: "arepa-peto",
     nombre: { es: "Arepa de Peto con Huevo", en: "White Corn Arepa with Egg" },
+    imagen: "/img/platos/arepa-peto.webp",
     descripcion: {
       es: "Arepa de maíz peto, huevos pericos, aguacate y quesito antioqueño.",
       en: "White corn arepa, scrambled eggs with tomato, avocado and fresh cheese.",
@@ -150,6 +155,7 @@ export const menu: Plato[] = [
   {
     id: "parfait-mora",
     nombre: { es: "Parfait de Mora", en: "Andean Blackberry Parfait" },
+    imagen: "/img/platos/parfait-mora.webp",
     descripcion: {
       es: "Yogur griego, mora de Castilla, granola de panela y semillas de chía.",
       en: "Greek yogurt, Andean blackberries, panela granola and chia seeds.",
@@ -163,6 +169,7 @@ export const menu: Plato[] = [
   {
     id: "jugo-lulo",
     nombre: { es: "Jugo de Lulo", en: "Lulo Juice" },
+    imagen: "/img/platos/jugo-lulo.webp",
     descripcion: {
       es: "Lulo de Jardín, agua y hierbabuena. Sin azúcar añadida.",
       en: "Lulo from Jardín, water and mint. No added sugar.",
@@ -176,6 +183,7 @@ export const menu: Plato[] = [
   {
     id: "jugo-maracuya",
     nombre: { es: "Jugo de Maracuyá", en: "Passion Fruit Juice" },
+    imagen: "/img/platos/jugo-maracuya.webp",
     descripcion: {
       es: "Maracuyá del Huila, agua y un toque de jengibre.",
       en: "Huila passion fruit, water and a touch of ginger.",

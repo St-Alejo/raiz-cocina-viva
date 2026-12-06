@@ -18,7 +18,7 @@ export async function Goals() {
     ink: m.tinta,
   }));
   return (
-    <section id="meta" data-stage="2" aria-labelledby="meta-title" className="bg-crema px-gutter pb-24 lg:pb-36">
+    <section id="meta" aria-labelledby="meta-title" className="bg-crema px-gutter pb-24 lg:pb-36">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <h2 id="meta-title" className="text-h2 text-selva" data-reveal>
           {t.goals.title}

@@ -2,13 +2,12 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowIcon, ChatIcon } from "./Icons";
 
-type Tone = "lulo" | "selva" | "papel" | "pitaya";
+type Tone = "lulo" | "selva" | "papel";
 
 const tones: Record<Tone, { pill: string; dot: string }> = {
   lulo: { pill: "bg-lulo text-selva", dot: "bg-selva text-lulo" },
   selva: { pill: "bg-selva text-crema", dot: "bg-lulo text-selva" },
   papel: { pill: "bg-papel text-selva", dot: "bg-selva text-papel" },
-  pitaya: { pill: "bg-pitaya text-papel", dot: "bg-papel text-pitaya" },
 };
 
 /**

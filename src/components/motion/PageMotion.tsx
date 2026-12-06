@@ -6,7 +6,7 @@ import { gsap, motion, prefersReducedMotion, ScrollTrigger, setupGsap, SplitText
 
 let lastPath: string | null = null;
 
-/** Reveals, cabecera, indicador de etapas y héroe. Se rehace en cada cambio de ruta. */
+/** Reveals, cabecera, héroe y escenas de scroll. Se rehace en cada cambio de ruta. */
 function usePageMotion(pathname: string) {
   useEffect(() => {
     setupGsap();
@@ -39,35 +39,6 @@ function usePageMotion(pathname: string) {
               gsap.to(header, { yPercent: shown ? 0 : -110, duration: reduced ? 0 : motion.ui, overwrite: true });
             }
           },
-        });
-      }
-
-      // Indicador de etapas
-      const sections = visible<HTMLElement>("[data-stage]");
-      const dots = visible<HTMLElement>("[data-stage-link]");
-      const dotsNav = visible<HTMLElement>("[data-stage-dots]")[0] ?? document.querySelector<HTMLElement>("[data-stage-dots]");
-      sections.forEach((section) => {
-        const i = Number(section.dataset.stage);
-        ScrollTrigger.create({
-          trigger: section,
-          start: "top 60%",
-          end: "bottom 60%",
-          onToggle: (self) => {
-            if (!self.isActive) return;
-            dots.forEach((d) => d.removeAttribute("aria-current"));
-            dots[i]?.setAttribute("aria-current", "step");
-            dotsNav?.setAttribute("data-stage-theme", section.dataset.theme === "dark" ? "dark" : "light");
-            window.__raiz = { ...window.__raiz, stage: i };
-          },
-        });
-      });
-      const join = visible<HTMLElement>("#join-title")[0]?.closest("section");
-      if (dotsNav && join) {
-        ScrollTrigger.create({
-          trigger: join,
-          start: "top 70%",
-          onToggle: (self) => gsap.to(dotsNav, { autoAlpha: self.isActive || self.progress > 0 ? 0 : 1, duration: 0.3 }),
-          end: "max",
         });
       }
 
@@ -109,11 +80,11 @@ function usePageMotion(pathname: string) {
         );
       });
 
-      // Reveals: opacidad + desplazamiento corto; se deshacen al volver arriba. Solo opacity (no
+      // Reveals: opacidad + desplazamiento corto, una sola vez (al volver arriba no se ocultan). Solo opacity (no
       // visibility) para que lo aún no revelado siga en el árbol de accesibilidad.
       visible<HTMLElement>("[data-reveal]").forEach((el) => {
         const kind = el.dataset.reveal;
-        const trigger = { trigger: el, start: "top 86%", toggleActions: "play none none reverse" };
+        const trigger = { trigger: el, start: "top 86%", once: true };
         if (kind === "lines") {
           const split = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "reveal-line", aria: "none" });
           gsap.from(split.lines, { yPercent: 100, duration: motion.reveal, stagger: motion.stagger, ease: "raiz", scrollTrigger: trigger });
@@ -124,31 +95,56 @@ function usePageMotion(pathname: string) {
         }
       });
 
-      // Héroe: titular por líneas al cargar; en escritorio se fija y se desvanece bajo la sección siguiente.
+      // Héroe: el bowl gira al entrar y los ingredientes llegan volando y se posan; al bajar, el bowl
+      // sigue girando con el scroll y los ingredientes se separan a distinta velocidad (sin pin).
       const hero = visible<HTMLElement>(".hero")[0];
       if (hero) {
-        const title = hero.querySelector<HTMLElement>(".hero-title");
-        if (title && !html.classList.contains("intro")) {
-          const split = SplitText.create(title, { type: "lines", mask: "lines", aria: "none" });
-          gsap.from(split.lines, { yPercent: 100, duration: motion.reveal, stagger: motion.stagger, ease: "raiz", delay: 0.05 });
-        }
-        gsap.from(hero.querySelectorAll(".hero-chip"), { scale: 0.6, autoAlpha: 0, duration: 0.7, stagger: 0.12, delay: 0.5, ease: "back.out(1.6)" });
-        const mm = gsap.matchMedia();
-        mm.add("(min-width: 1024px)", () => {
-          ScrollTrigger.create({ trigger: hero, start: "top top", end: "bottom top", pin: true, pinSpacing: false });
-          gsap.to(hero.querySelector(".hero-grid"), {
-            y: 30,
-            autoAlpha: 0.15,
-            ease: "none",
-            scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
-          });
-        });
+        const plate = hero.querySelector("[data-hero-bowl] img");
+        const bowl = hero.querySelector("[data-hero-bowl]");
+        const ings = gsap.utils.toArray<HTMLElement>(hero.querySelectorAll("[data-hero-ing]"));
+        const labels = hero.querySelectorAll("[data-hero-label]");
+        const tl = gsap.timeline({ defaults: { ease: "raiz" } });
+        tl.fromTo(hero.querySelectorAll(".hero-line"), { yPercent: 35, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.12 }, 0)
+          .fromTo(plate, { rotation: -80, scale: 0.92 }, { rotation: 0, scale: 1, duration: 1.6, ease: "power3.out" }, 0)
+          .fromTo(
+            ings,
+            { xPercent: (i) => Number(ings[i].dataset.dx), yPercent: (i) => Number(ings[i].dataset.dy), rotation: (i) => (i % 2 ? 70 : -70), opacity: 0 },
+            { xPercent: 0, yPercent: 0, rotation: 0, opacity: 1, duration: 1.2, stagger: 0.09, ease: "back.out(1.15)" },
+            0.25,
+          )
+          .fromTo(labels, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: "power2.out" }, 1.05);
+        html.setAttribute("data-hero-ready", "");
+        const scrub = { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 };
+        gsap.to(bowl, { rotation: 110, ease: "none", scrollTrigger: scrub });
+        ings.forEach((el, i) => gsap.to(el, { y: () => -(60 + i * 45), ease: "none", scrollTrigger: { ...scrub } }));
+        gsap.fromTo(labels, { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: hero, start: "top top", end: "30% top", scrub: true } });
       }
+
+      // Giro con el scroll mientras la sección cruza la pantalla (bowls, cierre).
+      visible<HTMLElement>("[data-spin]").forEach((el) => {
+        const deg = Number(el.dataset.spin) || 30;
+        gsap.fromTo(el, { rotation: -deg }, { rotation: deg, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+      });
+      // Parallax vertical (en % de la altura propia).
+      visible<HTMLElement>("[data-parallax]").forEach((el) => {
+        const n = Number(el.dataset.parallax) || 10;
+        gsap.fromTo(el, { yPercent: n }, { yPercent: -n, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+      });
+      // Fotos que se abren (recorte que crece) al entrar.
+      visible<HTMLElement>("[data-open-photo]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { clipPath: "inset(10% 14% 10% 14% round 2.5rem)" },
+          { clipPath: "inset(0% 0% 0% 0% round 1.5rem)", ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 25%", scrub: 0.5 } },
+        );
+        const img = el.querySelector("img");
+        if (img) gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 25%", scrub: 0.5 } });
+      });
 
       // Footer: la marca sube por máscara
       const mark = visible(".footer-letter");
       if (mark.length) {
-        gsap.from(mark, { yPercent: 100, duration: motion.reveal, stagger: 0.07, ease: "raiz", scrollTrigger: { trigger: "[data-footer-mark]", start: "top 92%", toggleActions: "play none none reverse" } });
+        gsap.from(mark, { yPercent: 100, duration: motion.reveal, stagger: 0.07, ease: "raiz", scrollTrigger: { trigger: "[data-footer-mark]", start: "top 92%", once: true } });
       }
     });
 
@@ -161,40 +157,11 @@ function usePageMotion(pathname: string) {
       window.removeEventListener("load", refresh);
       offs.forEach((off) => off());
       ctx.revert();
+      html.removeAttribute("data-hero-ready");
       if (header) gsap.set(header, { clearProps: "transform" });
     };
   }, [pathname]);
 }
-
-/** Intro de marca: telón parcial sobre el disco del héroe, solo en la primera visita de la sesión. */
-function useIntro(pathname: string) {
-  useEffect(() => {
-    const html = document.documentElement;
-    if (!html.classList.contains("intro")) return;
-    setupGsap();
-    const curtain = document.querySelector<HTMLElement>("[data-intro]");
-    const finish = () => {
-      html.classList.remove("intro");
-      try {
-        sessionStorage.setItem("raiz-intro", "1");
-      } catch {}
-      window.__raiz = { ...window.__raiz, intro: "done" };
-    };
-    if (!curtain) return finish();
-    const path = curtain.querySelectorAll<SVGPathElement>("path");
-    const tl = gsap.timeline({ onComplete: finish });
-    tl.fromTo(path, { strokeDashoffset: 120 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut", stagger: 0.08 })
-      .to(curtain.querySelector("svg"), { scale: 0.8, autoAlpha: 0, duration: 0.25 }, ">-0.05")
-      .to(curtain, { scale: 0, duration: 0.6, ease: "telon" }, "<");
-    return () => {
-      tl.kill();
-      finish();
-    };
-    // Solo en la carga inicial
-  }, []);
-  void pathname;
-}
-
 
 /**
  * Movimiento de la página. Vive dentro de cada página (no en el layout) para que sus efectos
@@ -203,7 +170,6 @@ function useIntro(pathname: string) {
  */
 export function PageMotion() {
   const pathname = usePathname();
-  useIntro(pathname);
   usePageMotion(pathname);
   return null;
 }

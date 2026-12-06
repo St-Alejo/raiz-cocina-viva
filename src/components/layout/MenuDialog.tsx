@@ -88,7 +88,7 @@ export function MenuDialog({ labels, links, whatsapp }: Props) {
         aria-controls="menu-principal"
         aria-label={open ? labels.close : labels.open}
         onClick={() => setOpen((v) => !v)}
-        className="grid size-12 place-items-center rounded-full bg-selva text-crema"
+        className="grid size-12 place-items-center rounded-full bg-papel text-selva"
         data-menu-button
       >
         <span aria-hidden="true" className="flex w-5 flex-col gap-[5px]">
@@ -100,7 +100,7 @@ export function MenuDialog({ labels, links, whatsapp }: Props) {
         ref={dialog}
         id="menu-principal"
         aria-label={labels.open}
-        className="menu-dialog m-0 h-dvh max-h-none w-screen max-w-none bg-selva p-0 text-crema backdrop:bg-transparent"
+        className="menu-dialog m-0 h-dvh max-h-none w-screen max-w-none bg-noche p-0 text-crema backdrop:bg-transparent"
       >
         <div className="flex min-h-full flex-col px-gutter pb-10 pt-6">
           <div className="flex justify-end">

@@ -1,121 +1,76 @@
 import Image from "next/image";
+import Link from "next/link";
 import { href } from "@/i18n/config";
 import { getT } from "@/i18n/server";
 import { whatsappLink } from "@/lib/whatsapp";
 import { CtaButton } from "../ui/CtaButton";
 import { ArrowIcon } from "../ui/Icons";
-import Link from "next/link";
-import { Lazy3D } from "../three/Lazy3D";
+
+/**
+ * Ingredientes recortados alrededor del bowl. Posición y tamaño en % del escenario cuadrado;
+ * `dx`/`dy` dicen desde dónde entran volando (en % de su propio tamaño).
+ */
+type Ingrediente = { src: string; w: number; h: number; box: string; rot?: string; dx: number; dy: number; chip?: number; label?: string };
+const ingredientes: Ingrediente[] = [
+  { src: "/img/v2/ing-lulos.webp", w: 700, h: 493, box: "left-[-3%] top-[3%] w-[31%]", rot: "rotate-[-8deg]", dx: -160, dy: -120, chip: 0, label: "left-[8%] top-[92%]" },
+  { src: "/img/v2/ing-aguacate.webp", w: 587, h: 631, box: "right-[1%] top-[2%] w-[22%]", rot: "rotate-[24deg]", dx: 150, dy: -140, chip: 1, label: "right-[10%] top-[100%]" },
+  { src: "/img/v2/ing-tomates.webp", w: 687, h: 657, box: "left-[0%] bottom-[0%] w-[25%]", rot: "rotate-[10deg]", dx: -150, dy: 140, chip: 2, label: "left-[30%] top-[-14%]" },
+  { src: "/img/v2/ing-cilantro.webp", w: 700, h: 706, box: "right-[-5%] bottom-[2%] w-[30%]", rot: "rotate-[-14deg]", dx: 160, dy: 150 },
+  { src: "/img/v2/ing-limon.webp", w: 383, h: 380, box: "left-[44%] top-[-3%] w-[13%]", dx: 20, dy: -220 },
+];
 
 export async function Hero() {
   const { locale, t } = await getT();
-  const chips = [
-    { label: t.hero.chips[0], pos: "right-[2%] top-[18%]" },
-    { label: t.hero.chips[1], pos: "left-[-4%] bottom-[16%]" },
-    { label: t.hero.chips[2], pos: "left-[0%] top-[24%]" },
-  ];
-  // El envoltorio es el nodo que React quita al desmontar; GSAP mete el pin-spacer por dentro.
   return (
-    <div className="hero-wrap">
-      <section
-        id="fresco"
-        data-stage="0"
-        aria-labelledby="hero-title"
-        className="hero relative overflow-hidden bg-crema pt-18 lg:pt-20"
-      >
-        <div className="hero-grid relative mx-auto grid min-h-[calc(100svh-4.5rem)] px-gutter pb-14 lg:min-h-[calc(100svh-5rem)] lg:pb-16">
-          <div className="hero-disc" aria-hidden="false">
-            <div className="hero-disc-color" data-hero-disc />
-            <div className="hero-curtain" data-intro aria-hidden="true">
-              <svg viewBox="0 0 40 40" className="w-[18%] text-lulo">
-                <path
-                  d="M19 38c.4-7 .9-12 1.8-17"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeDasharray="120"
-                />
-                <path
-                  d="M21 22C19 11 9 6 2 8c1 9 9 15 19 14Z"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinejoin="round"
-                  strokeDasharray="120"
-                />
-                <path
-                  d="M21.4 19C23 9 31 3 38 4c-.2 9-7 15-16.6 15Z"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinejoin="round"
-                  strokeDasharray="120"
-                />
-              </svg>
-            </div>
-            <div className="hero-bowl" data-hero-bowl>
-              <Image
-                src="/img/platos/lulo-lima.webp"
-                alt={t.hero.imageAlt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 86vw"
-                className="three-fallback object-contain"
-              />
-              <Lazy3D scene="bowl" />
-              {chips.map((c) => (
-                <span
-                  key={c.label}
-                  className={`hero-chip absolute ${c.pos} rounded-full bg-papel px-4 py-2 text-sm font-semibold text-selva sm:text-[0.95rem]`}
-                >
-                  {c.label}
-                </span>
-              ))}
-            </div>
+    <section id="fresco" aria-labelledby="hero-title" className="hero stage-dark relative overflow-hidden pt-18 text-papel lg:pt-20" data-theme="dark">
+      <div className="hero-grid relative mx-auto grid min-h-[calc(100svh-4.5rem)] px-gutter pb-12 lg:min-h-[calc(100svh-5rem)] lg:pb-16">
+        <h1 id="hero-title" className="hero-title relative z-10">
+          <span className="hero-line block text-hero font-extrabold tracking-[-0.045em] text-papel">{t.hero.title}</span>
+          <span className="hero-line mt-3 block font-display text-[clamp(1.5rem,1rem+2vw,2.9rem)] font-semibold leading-tight tracking-[-0.02em] text-lulo">
+            {t.hero.titleRest}
+          </span>
+        </h1>
+
+        <div className="hero-stage" data-hero-stage>
+          <div className="hero-shadow" aria-hidden="true" />
+          <div className="hero-bowl" data-hero-bowl>
+            <Image
+              src="/img/v2/bowl-lulo-lima.webp"
+              alt={t.hero.imageAlt}
+              fill
+              priority
+              sizes="(min-width: 1024px) 40vw, 76vw"
+              className="object-contain"
+            />
           </div>
+          {ingredientes.map((ing) => {
+            const chip = ing.chip === undefined ? null : t.hero.chips[ing.chip];
+            return (
+              <div key={ing.src} className={`hero-ing ${ing.box}`} data-hero-ing data-dx={ing.dx} data-dy={ing.dy}>
+                <Image src={ing.src} alt="" width={ing.w} height={ing.h} sizes="(min-width: 1024px) 15vw, 30vw" className={`h-auto w-full ${ing.rot ?? ""}`} />
+                {chip && (
+                  <span className={`ing-label ${ing.label}`} data-hero-label>
+                    {chip.name} · <b>{chip.origin}</b>
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
 
-          <h1
-            id="hero-title"
-            className="hero-title relative z-10 text-hero text-selva"
-          >
-            {t.hero.title}
-          </h1>
-
-          <div className="hero-copy relative z-10">
-            <p className="max-w-[40ch] text-lead text-tinta">{t.hero.lead}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <CtaButton
-                href={whatsappLink(t.hero.whatsappText)}
-                external
-                tone="selva"
-                icon="chat"
-                srSuffix={t.a11y.newTab}
-              >
-                {t.hero.cta}
-              </CtaButton>
-              <Link
-                href={href(locale, "menu")}
-                className="link-arrow inline-flex min-h-12 items-center gap-2 font-semibold text-aguacate"
-              >
-                {t.hero.secondary}
-                <ArrowIcon className="size-5" />
-              </Link>
-            </div>
-            <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] font-semibold text-tinta-suave">
-              {t.hero.seals.map((s) => (
-                <li key={s} className="flex items-center gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="size-2.5 rounded-full bg-aguacate"
-                  />
-                  {s}
-                </li>
-              ))}
-            </ul>
+        <div className="hero-copy relative z-10">
+          <p className="max-w-[38ch] text-lead text-crema/85">{t.hero.lead}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <CtaButton href={whatsappLink(t.hero.whatsappText)} external tone="lulo" icon="chat" srSuffix={t.a11y.newTab}>
+              {t.hero.cta}
+            </CtaButton>
+            <Link href={href(locale, "menu")} className="link-arrow inline-flex min-h-12 items-center gap-2 font-semibold text-papel">
+              {t.hero.secondary}
+              <ArrowIcon className="size-5" />
+            </Link>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

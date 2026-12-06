@@ -56,11 +56,11 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
     <html lang={current} suppressHydrationWarning className={`${bricolage.variable} ${instrument.variable}`}>
       <head>
         <script
-            // Intro solo en la primera visita de la sesión y sin reduced-motion; se decide antes de pintar.
-            dangerouslySetInnerHTML={{
-              __html: `try{if(!sessionStorage.getItem("raiz-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]nointro/.test(location.search))document.documentElement.classList.add("intro")}catch(e){}`,
-            }}
-          />
+          // Con movimiento, los ingredientes del héroe arrancan ocultos hasta que GSAP los hace entrar.
+          dangerouslySetInnerHTML={{
+            __html: `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion")}catch(e){}`,
+          }}
+        />
       </head>
       <body className="min-h-dvh bg-crema text-tinta">
         <a

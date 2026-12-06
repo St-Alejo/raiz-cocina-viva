@@ -1,33 +1,31 @@
 import Image from "next/image";
 import { getT } from "@/i18n/server";
-import { Lazy3D } from "../three/Lazy3D";
 
+/** La lonchera en el balcón, partida entre las dos frases del recorrido «de la cocina a tu mesa». */
 export async function ToYourTable() {
   const { t } = await getT();
   const m = t.table;
   return (
-    <section id="mesa" data-stage="7" data-theme="dark" aria-labelledby="mesa-title" className="table-scene relative overflow-hidden bg-selva px-gutter py-24 text-crema lg:py-32">
+    <section id="mesa" aria-labelledby="mesa-title" className="relative overflow-hidden bg-crema px-gutter py-24 lg:py-36">
       <h2 id="mesa-title" className="sr-only">
         {m.first.big} · {m.second.big}
       </h2>
-      <div className="grid items-center gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-3" data-table-block="1" data-reveal>
-          <p className="text-lead text-niebla">{m.first.small}</p>
-          <p className="mt-2 font-display text-h2 font-bold text-crema">{m.first.big}</p>
+      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-4" data-reveal>
+          <p className="text-lead text-tinta-suave">{m.first.small}</p>
+          <p className="mt-2 font-display text-h2 font-bold text-selva">{m.first.big}</p>
         </div>
-        <div className="relative lg:col-span-6">
-          <div className="relative mx-auto aspect-square w-full max-w-[620px]">
-            <div className="absolute inset-[6%] rounded-full bg-pitaya-clara" />
-            <div className="absolute inset-0" data-table-stage>
-              <Image src="/img/lonchera/lonchera.webp" alt={m.imageAlt} fill sizes="(min-width: 1024px) 44vw, 90vw" className="three-fallback object-contain" />
-              <Lazy3D scene="lunch" />
+        <figure className="relative overflow-hidden rounded-[2rem] lg:col-span-4">
+          <div className="relative aspect-[4/5]">
+            <div className="absolute inset-[-10%_0]" data-parallax="6">
+              <Image src="/img/v2/lonchera.webp" alt={m.imageAlt} fill sizes="(min-width: 1024px) 32vw, 92vw" className="object-cover" />
             </div>
           </div>
-        </div>
-        <div className="lg:col-span-3" data-table-block="2" data-reveal>
-          <p className="text-lead text-niebla">{m.second.small}</p>
-          <p className="mt-2 font-display text-h2 font-bold text-lulo">{m.second.big}</p>
-          <p className="mt-6 text-niebla">{m.text}</p>
+        </figure>
+        <div className="lg:col-span-4" data-reveal>
+          <p className="text-lead text-tinta-suave">{m.second.small}</p>
+          <p className="mt-2 font-display text-h2 font-bold text-aguacate">{m.second.big}</p>
+          <p className="mt-6 max-w-[36ch] text-tinta">{m.text}</p>
         </div>
       </div>
     </section>

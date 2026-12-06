@@ -1,4 +1,3 @@
-import { StageDots } from "@/components/layout/StageDots";
 import { BowlShowcase } from "@/components/sections/BowlShowcase";
 import { Coverage } from "@/components/sections/Coverage";
 import { Goals } from "@/components/sections/Goals";
@@ -10,16 +9,16 @@ import { Plans } from "@/components/sections/Plans";
 import { ToYourTable } from "@/components/sections/ToYourTable";
 import { PageMotion } from "@/components/motion/PageMotion";
 
+/** Escenario oscuro para el producto, crema para el contenido (PLAN.md, Rediseño v2). */
 export default function Home() {
   return (
     <>
-      <StageDots />
       <Hero />
       <Origin />
       <Goals />
-      <Coverage />
-      <Plans />
       <BowlShowcase />
+      <Plans />
+      <Coverage />
       <Kitchen />
       <ToYourTable />
       <Join />

@@ -49,9 +49,12 @@ export function GoalsAccordion({ items, labels }: { items: GoalItem[]; labels: {
                 </span>
               </button>
             </h3>
+            <div className="goal-photo pointer-events-none absolute -bottom-[14%] -right-[10%] hidden aspect-square w-[46%] overflow-hidden rounded-full lg:block" aria-hidden="true">
+              <Image src={item.sample[1].image} alt="" fill sizes="30vw" className="scale-[1.12] object-cover" />
+            </div>
             <div id={panelId} role="region" aria-labelledby={btnId} className="goal-body grid" inert={!open} data-goal-body>
               <div className="min-h-0 overflow-hidden">
-                <div className="goal-content flex flex-col gap-8 px-6 pb-8 lg:px-8">
+                <div className="goal-content relative flex flex-col gap-8 px-6 pb-8 lg:max-w-[58%] lg:px-8">
                   <p className="text-lead opacity-90">{item.summary}</p>
                   <div>
                     <p className="font-display text-[clamp(3rem,2rem+3.2vw,5.5rem)] font-extrabold leading-none tracking-tight">
@@ -63,10 +66,10 @@ export function GoalsAccordion({ items, labels }: { items: GoalItem[]; labels: {
                   </div>
                   <div>
                     <p className="font-semibold">{labels.sample}</p>
-                    <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+                    <ul className="mt-4 grid gap-3">
                       {item.sample.map((s) => (
                         <li key={s.moment} className="flex items-center gap-3">
-                          <span className="relative size-14 shrink-0 overflow-hidden rounded-full bg-papel">
+                          <span className="relative size-14 shrink-0 overflow-hidden rounded-full">
                             <Image src={s.image} alt="" fill sizes="56px" className="object-cover" />
                           </span>
                           <span className="text-[0.95rem] leading-snug">

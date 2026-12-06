@@ -5,13 +5,12 @@ import { formatCOP } from "@/lib/format";
 import { whatsappLink } from "@/lib/whatsapp";
 import { CoverageMap } from "../ui/CoverageMap";
 import { CtaButton } from "../ui/CtaButton";
-import { Lazy3D } from "../three/Lazy3D";
 
 export async function Coverage() {
   const { locale, t } = await getT();
   const c = t.coverage;
   return (
-    <section id="barrio" data-stage="3" data-theme="dark" aria-labelledby="barrio-title" className="bg-selva px-gutter py-24 text-crema lg:py-36">
+    <section id="barrio" data-theme="dark" aria-labelledby="barrio-title" className="bg-selva px-gutter py-24 text-crema lg:py-36">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
           <h2 id="barrio-title" className="text-h2 text-crema" data-reveal>
@@ -32,8 +31,7 @@ export async function Coverage() {
         </div>
         <div className="lg:col-span-6" data-reveal>
           <div className="coverage-stage relative mx-auto aspect-square w-full max-w-[640px] lg:sticky lg:top-28">
-            <CoverageMap title={c.mapAlt} kitchenLabel={c.kitchen} className="three-fallback h-full w-full" />
-            <Lazy3D scene="city" className="overflow-hidden rounded-[2rem]" />
+            <CoverageMap title={c.mapAlt} kitchenLabel={c.kitchen} className="h-full w-full" />
           </div>
         </div>
       </div>

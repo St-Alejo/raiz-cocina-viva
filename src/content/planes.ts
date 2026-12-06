@@ -52,7 +52,7 @@ export const planes: Plan[] = [
       { es: "Opciones para niños sin picante", en: "Mild options for kids" },
       { es: "Domicilio gratis en toda la cobertura", en: "Free delivery anywhere we cover" },
     ],
-    fondo: "#C4245E",
+    fondo: "#2E6B3C",
     tinta: "#FFFDF7",
   },
 ];

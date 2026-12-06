@@ -18,7 +18,7 @@ export const metas: Meta[] = [
     resumen: { es: "Más proteína, más energía", en: "More protein, more fuel" },
     kcal: 2400,
     ejemplo: [
-      { momento: { es: "Desayuno", en: "Breakfast" }, plato: { es: "Arepa de peto con huevos pericos", en: "White corn arepa with eggs" }, imagen: "/img/mundo/plaza-minorista.jpg" },
+      { momento: { es: "Desayuno", en: "Breakfast" }, plato: { es: "Arepa de peto con huevos pericos", en: "White corn arepa with eggs" }, imagen: "/img/platos/arepa-peto.webp" },
       { momento: { es: "Almuerzo", en: "Lunch" }, plato: { es: "Bowl Res al Hogao", en: "Beef & Hogao Bowl" }, imagen: "/img/platos/res-hogao.webp" },
       { momento: { es: "Cena", en: "Dinner" }, plato: { es: "Bowl Lulo-Lima doble pollo", en: "Lulo-Lime Bowl, double chicken" }, imagen: "/img/platos/lulo-lima.webp" },
     ],
@@ -32,9 +32,9 @@ export const metas: Meta[] = [
     resumen: { es: "Equilibrio para el día a día", en: "Everyday balance" },
     kcal: 2000,
     ejemplo: [
-      { momento: { es: "Desayuno", en: "Breakfast" }, plato: { es: "Parfait de mora", en: "Blackberry parfait" }, imagen: "/img/mundo/lulo.jpg" },
+      { momento: { es: "Desayuno", en: "Breakfast" }, plato: { es: "Parfait de mora", en: "Blackberry parfait" }, imagen: "/img/platos/parfait-mora.webp" },
       { momento: { es: "Almuerzo", en: "Lunch" }, plato: { es: "Bowl Paisa Ligero", en: "Light Paisa Bowl" }, imagen: "/img/platos/paisa-ligero.webp" },
-      { momento: { es: "Cena", en: "Dinner" }, plato: { es: "Wrap de pollo y aguacate", en: "Chicken & avocado wrap" }, imagen: "/img/mundo/aguacate-hass.jpg" },
+      { momento: { es: "Cena", en: "Dinner" }, plato: { es: "Wrap de pollo y aguacate", en: "Chicken & avocado wrap" }, imagen: "/img/platos/wrap-pollo.webp" },
     ],
     plan: "oficina",
     fondo: "#2E6B3C",
@@ -46,9 +46,9 @@ export const metas: Meta[] = [
     resumen: { es: "Ligero y saciante", en: "Light and filling" },
     kcal: 1600,
     ejemplo: [
-      { momento: { es: "Desayuno", en: "Breakfast" }, plato: { es: "Jugo de lulo y huevos al vapor", en: "Lulo juice and steamed eggs" }, imagen: "/img/mundo/lulo.jpg" },
+      { momento: { es: "Desayuno", en: "Breakfast" }, plato: { es: "Jugo de lulo y huevos al vapor", en: "Lulo juice and steamed eggs" }, imagen: "/img/platos/jugo-lulo.webp" },
       { momento: { es: "Almuerzo", en: "Lunch" }, plato: { es: "Bowl Pacífico", en: "Pacific Bowl" }, imagen: "/img/platos/pacifico.webp" },
-      { momento: { es: "Cena", en: "Dinner" }, plato: { es: "Ensalada de quinoa y garbanzo", en: "Quinoa & chickpea salad" }, imagen: "/img/mundo/quinoa.jpg" },
+      { momento: { es: "Cena", en: "Dinner" }, plato: { es: "Wrap de garbanzo", en: "Chickpea wrap" }, imagen: "/img/platos/wrap-garbanzo.webp" },
     ],
     plan: "oficina",
     fondo: "#D4E445",
