@@ -1,0 +1,26 @@
+{
+  "frames": 150,
+  "pattern": "{dir}/%04d.webp",
+  "pad": 4,
+  "start": 1,
+  "landscape": {
+    "dir": "l",
+    "width": 1280,
+    "height": 720,
+    "bytes": 10266024
+  },
+  "portrait": {
+    "dir": "p",
+    "width": 540,
+    "height": 960,
+    "bytes": 5489608
+  },
+  "poster": "poster.webp",
+  "posterPortrait": "poster-p.webp",
+  "source": "Kling 4.0 (Higgsfield) image-to-video con fotogramas clave de GPT Image 2.6",
+  "durationSeconds": 9.54,
+  "crossfade": {
+    "atFrame": 69,
+    "note": "fundido de 0,5 s que une dos tramos (Laureles y estadio, luego El Poblado); buen punto para una pausa con tarjeta"
+  }
+}

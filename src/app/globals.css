@@ -157,7 +157,7 @@ html.lenis body {
 /* Cobertura: vuelo sobre Medellín con tarjetas de zona */
 .coverage-scrim {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgb(10 21 16 / 0.75) 0%, transparent 38%, transparent 55%, rgb(10 21 16 / 0.7) 100%);
+  background: linear-gradient(180deg, rgb(10 21 16 / 0.88) 0%, rgb(10 21 16 / 0.35) 30%, transparent 48%, transparent 55%, rgb(10 21 16 / 0.7) 100%);
 }
 .coverage-layer { position: relative; z-index: 2; display: flex; min-height: 100svh; flex-direction: column; justify-content: space-between; gap: 3rem; }
 .js-motion .seq:not([data-seq-static]) .coverage-layer { height: 100%; min-height: 0; }
@@ -165,7 +165,9 @@ html.lenis body {
 @media (min-width: 768px) { .seq-cards { grid-template-columns: repeat(2, minmax(0, 26rem)); } }
 .js-motion .seq:not([data-seq-static]) .seq-cards { grid-template-columns: minmax(0, 26rem); justify-content: center; }
 .js-motion .seq:not([data-seq-static]) .seq-cards > * { grid-area: 1 / 1; align-self: end; }
-@media (min-width: 1024px) { .js-motion .seq:not([data-seq-static]) .seq-cards { justify-content: end; } }
+@media (min-width: 1024px) {
+  .js-motion .seq:not([data-seq-static]) .seq-cards { position: absolute; right: var(--gutter); bottom: 3.5rem; }
+}
 .glass {
   background: rgb(16 36 26 / 0.55);
   backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);

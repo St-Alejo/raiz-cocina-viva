@@ -7,10 +7,14 @@ import { ScrollSequence, type SeqSegment } from "../motion/ScrollSequence";
 import { CoverageMap } from "../ui/CoverageMap";
 import { CtaButton } from "../ui/CtaButton";
 
-/** Vuelo en cuatro tramos; entre tramos la cámara se detiene y se lee la tarjeta de la zona. */
+/**
+ * Vuelo en cuatro tramos; entre tramos la cámara se detiene y se lee la tarjeta de la zona. El fundido
+ * que une el estadio con el valle (fotograma ~69, manifest.crossfade) cae en mitad del segundo tramo,
+ * justo cuando una tarjeta sale y entra la siguiente: no se detiene nunca sobre el fotograma mezclado.
+ */
 const tramos: SeqSegment[] = [
   { to: 0.3, from: 0.2, until: 1.5 },
-  { to: 0.55, from: 2.7, until: 4.2 },
+  { to: 0.59, from: 2.7, until: 4.2 },
   { to: 0.8, from: 5.4, until: 6.9 },
   { to: 1, from: 8.1, until: 9.6 },
 ];
@@ -32,11 +36,11 @@ export async function Coverage() {
         length={360}
         segments={tramos}
         className="bg-noche"
-        poster={{ src: "/seq/medellin/poster.webp", alt: c.flightAlt }}
+        poster={{ src: "/seq/medellin/poster.webp", srcP: "/seq/medellin/poster-p.webp", alt: c.flightAlt }}
       >
         <div className="coverage-scrim" aria-hidden="true" />
         <div className="coverage-layer px-gutter py-24 lg:py-28">
-          <div data-seq-out="1.1" className="max-w-[16ch]">
+          <div data-seq-out="1.1" className="max-w-[min(100%,58rem)]">
             <h2 id="barrio-title" className="text-[clamp(3rem,1.6rem+6vw,8rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-papel">
               {c.title}
             </h2>

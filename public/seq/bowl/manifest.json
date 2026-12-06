@@ -9,14 +9,7 @@
     "height": 720,
     "bytes": 7325664
   },
-  "portrait": {
-    "dir": "p",
-    "width": 540,
-    "height": 960,
-    "bytes": 8575740
-  },
   "poster": "poster.webp",
-  "posterPortrait": "poster-p.webp",
   "source": "Kling 4.0 (Higgsfield) image-to-video con fotogramas clave de GPT Image 2.6",
   "durationSeconds": 8.04
 }
