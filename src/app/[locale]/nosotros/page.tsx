@@ -11,7 +11,7 @@ export default async function AboutPage() {
   const a = t.aboutPage;
   return (
     <>
-      <PageHeader title={a.title} lead={a.lead} image="/img/cocina/hogao-poster.webp" disc="#C4245E" />
+      <PageHeader title={a.title} lead={a.lead} image="/img/v2/cocina.webp" />
       <section aria-label={a.title} className="bg-selva px-gutter py-24 text-crema lg:py-36" data-theme="dark">
         <p className="manifesto max-w-[24ch] font-display text-[clamp(2rem,1.1rem+3.6vw,4.6rem)] font-bold leading-[1.06] tracking-[-0.02em]" data-manifesto>
           {a.manifesto}
@@ -28,7 +28,7 @@ export default async function AboutPage() {
                 <Image src={p.image} alt={p.alt} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" className="object-cover" />
               </div>
               <h3 className="mt-6 font-display text-[1.6rem] font-bold leading-tight text-selva">{p.name}</h3>
-              <p className="font-semibold text-pitaya">{p.place}</p>
+              <p className="font-semibold text-aguacate">{p.place}</p>
               <p className="mt-3 text-tinta">{p.text}</p>
             </li>
           ))}

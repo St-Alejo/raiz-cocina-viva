@@ -264,7 +264,7 @@ export function BowlBuilder({
             </p>
           </div>
           {!ready ? (
-            <p className="mt-6 text-pitaya-clara">
+            <p className="mt-6 text-lulo">
               {labels.missing}: {missing.map((m) => m.title).join(", ")}
             </p>
           ) : null}

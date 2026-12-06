@@ -31,7 +31,7 @@ export default async function MenuPage() {
   }));
   return (
     <>
-      <PageHeader title={m.title} lead={m.lead} image="/img/platos/pacifico.webp" disc="#FF7FA8" />
+      <PageHeader title={m.title} lead={m.lead} image="/img/v2/bowl-pacifico.webp" cutout />
       <MenuGrid
         dishes={dishes}
         categories={categorias.map((c) => ({ id: c.id, label: c.label[locale] }))}

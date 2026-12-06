@@ -32,7 +32,7 @@ export default async function PlansPage() {
   }));
   return (
     <>
-      <PageHeader title={p.title} lead={p.lead} image="/img/platos/res-hogao.webp" disc="#F4C534" />
+      <PageHeader title={p.title} lead={p.lead} image="/img/platos/res-hogao.webp" />
       <section aria-labelledby="planes-lista" className="bg-crema px-gutter pb-24">
         <h2 id="planes-lista" className="sr-only">
           {t.plans.title}

@@ -17,7 +17,7 @@ export default async function CoveragePage() {
   const fee = (n: number) => (n === 0 ? t.coverage.free : formatCOP(n));
   return (
     <>
-      <PageHeader title={c.title} lead={c.lead} image="/img/mundo/valle-de-aburra.jpg" disc="#2E6B3C">
+      <PageHeader title={c.title} lead={c.lead} image="/img/mundo/valle-de-aburra.jpg">
         <ZoneFinder
           zones={zonas.map((z) => ({ id: z.id, name: z.nombre, fee: fee(z.domicilio), window: z.franja, neighborhoods: z.barrios }))}
           labels={{ search: c.search, found: c.found("{zone}"), notFound: c.notFound }}
@@ -37,7 +37,7 @@ export default async function CoveragePage() {
                     {z.domicilio === 0 ? fee(0) : `${c.fee} ${fee(z.domicilio)}`} · {c.window} {z.franja}
                   </p>
                 </div>
-                {z.nota ? <p className="mt-2 text-pitaya-clara">{z.nota[locale]}</p> : null}
+                {z.nota ? <p className="mt-2 text-lulo">{z.nota[locale]}</p> : null}
                 <p className="mt-4 text-niebla">
                   <span className="sr-only">{c.neighborhoods}: </span>
                   {z.barrios.join(" · ")}

@@ -14,7 +14,7 @@ export default async function FaqPage() {
   const f = t.faqPage;
   return (
     <>
-      <PageHeader title={f.title} lead={f.lead} image="/img/mundo/lulo.jpg" disc="#F4C534">
+      <PageHeader title={f.title} lead={f.lead} image="/img/v2/lulo-recorte.webp" cutout>
         <CtaButton href={whatsappLink(f.whatsappText)} external icon="chat" tone="selva" className="mt-8" srSuffix={t.a11y.newTab}>
           {f.ask}
         </CtaButton>

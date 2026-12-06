@@ -16,17 +16,17 @@ export function ZoneFinder({ zones, labels }: { zones: FinderZone[]; labels: { s
   return (
     <div className="mt-10 max-w-xl" data-zone-finder>
       <label className="block">
-        <span className="font-semibold text-selva">{labels.search}</span>
+        <span className="font-semibold text-papel">{labels.search}</span>
         <input
           type="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Laureles, Provenza, La Mota…"
-          className="mt-3 h-14 w-full rounded-full border-2 border-selva bg-papel px-6 text-lg text-tinta placeholder:text-tinta-suave"
+          className="mt-3 h-14 w-full rounded-full border-2 border-crema/40 bg-papel px-6 text-lg text-tinta placeholder:text-tinta-suave"
         />
       </label>
       <p className="mt-4 min-h-7 font-semibold" aria-live="polite">
-        {hit === null ? "" : hit ? <span className="text-aguacate">{labels.found.replace("{zone}", `${hit.name} · ${hit.fee} · ${hit.window}`)}</span> : <span className="text-pitaya">{labels.notFound}</span>}
+        {hit === null ? "" : hit ? <span className="text-lulo">{labels.found.replace("{zone}", `${hit.name} · ${hit.fee} · ${hit.window}`)}</span> : <span className="text-lulo">{labels.notFound}</span>}
       </p>
     </div>
   );

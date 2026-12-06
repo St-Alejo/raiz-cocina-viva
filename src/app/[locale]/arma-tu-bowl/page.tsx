@@ -21,7 +21,7 @@ export default async function BuilderPage() {
   }));
   return (
     <>
-      <PageHeader title={b.title} lead={b.lead} image="/img/platos/paisa-ligero.webp" disc="#D4E445" />
+      <PageHeader title={b.title} lead={b.lead} image="/img/v2/bowl-paisa.webp" cutout />
       <BowlBuilder
         steps={steps}
         basePrice={PRECIO_BASE}

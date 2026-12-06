@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { gsap, loadFlip, prefersReducedMotion, setupGsap } from "@/lib/gsap";
-import { PlatoArt } from "./PlatoArt";
 import { ChatIcon } from "./Icons";
 
 export type MenuDish = {
@@ -119,22 +118,18 @@ export function MenuGrid({ dishes, categories, labels }: { dishes: MenuDish[]; c
             <li
               key={d.id}
               hidden={!shown.has(d.id)}
-              className="dish-item flex gap-5 rounded-[1.75rem] bg-papel p-5 sm:p-6"
+              className="dish-item flex gap-5 rounded-[1.75rem] bg-papel p-4 sm:p-5"
               data-dish={d.id}
               data-category={d.category}
               data-flip-id={d.id}
             >
-              <span className="relative size-24 shrink-0 overflow-hidden rounded-full sm:size-32">
-                {d.image ? (
-                  <Image src={d.image} alt="" fill sizes="128px" className="object-cover" />
-                ) : (
-                  <PlatoArt colores={d.colors} jugo={d.juice} className="size-full" />
-                )}
+              <span className="relative size-28 shrink-0 overflow-hidden rounded-[1.25rem] bg-selva sm:size-40">
+                {d.image ? <Image src={d.image} alt="" fill sizes="(min-width: 640px) 160px, 112px" className="object-cover" /> : null}
               </span>
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                   <h2 className="font-display text-[1.45rem] font-bold leading-tight text-selva">{d.name}</h2>
-                  <p className="font-display text-xl font-bold text-pitaya">{d.price}</p>
+                  <p className="font-display text-xl font-bold text-aguacate">{d.price}</p>
                 </div>
                 <p className="mt-2 text-tinta">{d.description}</p>
                 <p className="mt-3 text-[0.92rem] text-tinta-suave">
