@@ -160,6 +160,9 @@ test.describe("héroe", () => {
       expect(await shown()).toBe(6);
       return;
     }
+    await page.waitForTimeout(400);
+    expect(await shown()).toBe(0);
+    await page.keyboard.press("Shift");
     await expect(page.locator("#fresco")).toHaveAttribute("data-seq-ready", "", { timeout: 8000 });
     await page.waitForTimeout(400);
     expect(await shown()).toBe(0);

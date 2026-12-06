@@ -126,6 +126,8 @@ html.lenis body {
   opacity: 0;
   animation: hero-fallback 0s linear 3s forwards;
 }
+/* Ya hidratado, la secuencia solo espera la primera interacción: el respaldo de 3 s no debe saltar. */
+.js-motion .seq[data-seq-wait]:not([data-seq-ready]):not([data-seq-static]) [data-seq-in] { animation: none; }
 
 /* Encuadre con --fit-*: el fotograma se dibuja a una altura y centro dados, sobre el color de su fondo. */
 .seq-fit .seq-poster img {

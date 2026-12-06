@@ -60,6 +60,7 @@ export function ScrollSequence({ name, poster, landscapeOnly, length, segments =
     const cv = canvas.current;
     if (!el || !stage || !cv || prefersReducedMotion()) return;
     setupGsap();
+    el.setAttribute("data-seq-wait", "");
     let alive = true;
     const ctx2d = cv.getContext("2d", { alpha: false });
     const orient: "l" | "p" = !landscapeOnly && window.innerHeight > window.innerWidth ? "p" : "l";
@@ -217,20 +218,20 @@ export function ScrollSequence({ name, poster, landscapeOnly, length, segments =
     };
 
     const ro = new ResizeObserver(size);
-    // Nada se monta hasta que la sección está cerca (el héroe, enseguida; la cobertura, al acercarse).
-    // Los fotogramas, ni siquiera el primero, se piden antes de que la persona interactúe (scroll, toque
-    // o tecla): el póster cubre la vista y la carga de la página no compite con decenas de imágenes.
+    // Nada se monta ni se pide hasta que la sección está cerca y la persona ya interactuó (scroll, toque
+    // o tecla): el póster cubre la vista (las etiquetas siguen ocultas por CSS hasta data-seq-ready) y la
+    // carga de la página no compite con la línea de tiempo ni con decenas de fotogramas.
     let near = false;
     let started = false;
     let ready = false;
     let loading = false;
     const go = () => {
-      if (!near) return;
+      if (!near || !interacted) return;
       if (!started) {
         started = true;
         start();
       }
-      if (ready && interacted && !loading) {
+      if (ready && !loading) {
         loading = true;
         io?.disconnect();
         stopWaiting();
@@ -278,6 +279,7 @@ export function ScrollSequence({ name, poster, landscapeOnly, length, segments =
       io?.disconnect();
       ro.disconnect();
       gctx?.revert();
+      el.removeAttribute("data-seq-wait");
       el.removeAttribute("data-seq-ready");
       el.removeAttribute("data-seq-live");
     };
