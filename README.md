@@ -7,53 +7,52 @@
 ![Portada en escritorio](./docs/captura-desktop.png)
 
 ## Tipo y objetivo
-- **Tipo:** sitio de marca con experiencia interactiva (3D y movimiento) + catálogo.
+- **Tipo:** sitio de marca con movimiento editorial + catálogo.
 - **Rubro:** comida saludable a domicilio / planes semanales.
 - **Idioma:** ES / EN (rutas localizadas: `/es/arma-tu-bowl` ↔ `/en/build-your-bowl`).
 - **Objetivo del sitio:** que la persona arme su bowl o elija un plan y lo pida por WhatsApp con el
   pedido ya escrito (el número es ficticio: `+57 300 000 0000`).
 
-## Dirección de arte
-- **Estilo:** «cocina viva»: discos de color plano, platos en 3D que caen y giran, tipografía grande y
-  movimiento que acompaña el scroll. Sin degradados, sin vidrio, sin tarjetas con iconos.
-- **Paleta:** selva `#10241A`, crema `#F6F1E4`, papel `#FFFDF7`, lulo `#D4E445`, aguacate `#2E6B3C`,
-  pitaya `#C4245E`, maíz `#F4C534`.
+## Dirección de arte (v2)
+- **Estilo:** producto fotográfico sobre un escenario oscuro verde selva. El bowl, visto desde arriba y
+  recortado, es el protagonista: gira con el scroll mientras los ingredientes entran volando y se posan,
+  cada uno con su origen (lulo de Jardín, aguacate de Urrao, tomate de Marinilla). Secciones de contenido
+  en crema; el lulo como único acento.
+- **Paleta:** noche `#0A1510`, selva `#10241A`, crema `#F6F1E4`, papel `#FFFDF7`, lulo `#D4E445`,
+  aguacate `#2E6B3C`.
 - **Tipografías:** Bricolage Grotesque (títulos) / Instrument Sans (texto).
-- **Decisiones clave:** el disco (plato, zona de reparto, botón) es el motivo del sitio; cada sección es
-  una etapa del recorrido del plato (fresco → origen → tu meta → tu barrio → tu plan → el bowl → la
-  cocina → a tu mesa), marcada en un indicador lateral. El lenguaje de movimiento se inspira en sitios de
-  comida con motion editorial; código, modelos, imágenes y textos son propios.
+- **Decisiones clave:** fotos reales de platos e ingredientes en lugar de ilustración o 3D; cada plato
+  dice de dónde viene cada ingrediente; nada de huecos vacíos al hacer scroll; sin JavaScript o con
+  `prefers-reduced-motion` la página se ve completa y quieta. El lenguaje de movimiento se inspira en
+  sitios de comida con motion editorial; código, imágenes y textos son propios.
 
 ## Stack
 - Next.js 16 (App Router, Turbopack, Cache Components) · React 19 · TypeScript estricto
 - Tailwind CSS v4 (tokens en `@theme`) · i18n nativo con `proxy.ts` y slugs por idioma
-- GSAP 3 (ScrollTrigger, SplitText, Flip, Draggable + Inertia, CustomEase) · Lenis
-- three.js + React Three Fiber + drei, modelos GLB hechos en Blender (CLI, scripts en `assets-src/blender`)
-  y comprimidos con meshopt (bowl 65 KB, ciudad 91 KB, lonchera 27 KB)
+- GSAP 3 (ScrollTrigger, SplitText, CustomEase; Flip y Draggable + Inertia bajo demanda) · Lenis
+- `next/image` con WebP recodificado por `sharp` (`assets-src/v2.mjs`); ninguna imagen pasa de 300 KB
 - Playwright + axe-core · Lighthouse · Vercel
 
 ## Funcionalidades
-- **Héroe 3D:** los ingredientes del bowl caen y rebotan; el plato se inclina con el puntero.
-- **Mapa 3D de cobertura:** al bajar o al pasar por una zona, la cámara vuela al barrio, sus edificios
-  suben en lima y una moto recorre la ruta desde la cocina.
-- **Lonchera 3D:** gira con el scroll y se abre mostrando los envases.
-- **Planes en abanico** arrastrables (con botones y teclado), **testimonios** con inercia y cursor propio,
-  **vídeo de la olla** (render de Blender) que crece al entrar.
-- **Menú** con filtros y búsqueda animados con Flip.
-- **Arma tu bowl:** cada ingrediente cae al bowl ilustrado; precio en COP y calorías al momento; el
-  pedido sale a WhatsApp en el idioma activo.
-- Manifiesto que se enciende palabra por palabra; zonas del mapa que se iluminan al recorrer la lista.
-- Respaldos: sin WebGL o con `prefers-reduced-motion` se ven imágenes y SVG estáticos y el contenido
-  completo; en móvil three espera a la primera interacción.
+- **Héroe:** el bowl gira al entrar y con el scroll; cinco ingredientes recortados llegan volando, se posan
+  alrededor y muestran su origen.
+- **Tres bowls, seis orígenes:** cambia de bowl y cada ingrediente aparece con su finca o plaza.
+- **Tu meta:** acordeón por calorías con un día de ejemplo y la foto del plato.
+- **Planes** arrastrables (con botones y teclado), **testimonios** con inercia, **foto de la cocina** que
+  se abre al entrar y **parallax** suave en las fotos.
+- **Menú** con fotos, filtros y búsqueda animados con Flip.
+- **Arma tu bowl:** cada ingrediente cae al bowl; precio en COP y calorías al momento; el pedido sale a
+  WhatsApp en el idioma activo.
+- **Cobertura:** mapa SVG de Medellín; las zonas se iluminan al recorrer la lista.
+- Manifiesto que se enciende palabra por palabra. Las escenas de scroll se crean con la primera
+  interacción, en tareas cortas, para no bloquear la carga en móvil.
 - SEO: metadatos por página, hreflang, Open Graph por idioma, sitemap, robots, manifest.
 
 ## Calidad
-- **E2E (Playwright):** 101 pruebas en 5 proyectos (escritorio 1440, tablet 768, móvil 390,
-  reduced-motion, sin WebGL), en verde dos veces seguidas en local y contra la URL en vivo. Incluyen axe
-  (WCAG 2.1 AA, sin violaciones serias ni críticas en las 14 páginas), navegación rápida, cambio de idioma
-  a mitad de animación y recorrido completo del scroll.
-- **Lighthouse móvil (en vivo):** Performance 97–100, Accesibilidad 96–100, Buenas prácticas 100,
-  SEO 100. CLS 0 en todas las páginas medidas.
+- **E2E (Playwright):** pruebas en 4 proyectos (escritorio 1440, tablet 768, móvil 390, reduced-motion):
+  axe (WCAG 2.1 AA, sin violaciones serias ni críticas en las 14 páginas), héroe completo sin JavaScript,
+  giro del bowl con el scroll, pesos de imágenes, navegación rápida y cambio de idioma.
+- **Lighthouse móvil:** ver la sección «Estado» de `PLAN.md` para las cifras de la última medición.
 
 ## Correr en local
 ```bash
@@ -74,12 +73,13 @@ Variables opcionales: `NEXT_PUBLIC_WHATSAPP` (número de pedidos) y `NEXT_PUBLIC
 | Móvil | Escritorio |
 |---|---|
 | ![móvil](./docs/captura-movil.png) | ![escritorio](./docs/captura-desktop.png) |
-| ![menú en móvil](./docs/captura-menu-movil.png) | ![mapa 3D de cobertura](./docs/captura-cobertura-3d.png) |
+| ![menú en móvil](./docs/captura-menu-movil.png) | ![tres bowls](./docs/captura-bowls.png) |
 | | ![constructor de bowl](./docs/captura-constructor.png) |
 
 ## Créditos de imágenes
-Fotos del mundo del negocio (no del negocio, que es ficticio), vía Wikimedia Commons:
-- "Lulo Fruit Colombia MB" — Mark Benecke, CC BY-SA 3.0
+Fotos de platos, bowls, ingredientes recortados, cocina y lonchera: generadas para este proyecto con
+GPT Image (vía Higgsfield). Fotos del mundo del negocio (no del negocio, que es ficticio), vía Wikimedia
+Commons:
 - "Solanum quitoense 4" — Franz Xaver, CC BY-SA 4.0
 - "Chenopodium quinoa -red faro- MHNT.BOT.2007.43.66" — Roger Culos, CC BY-SA 3.0
 - "Canasta de guayaba verde en la plaza de mercado Minorista de Medellín" — TEspiral, CC BY-SA 4.0
@@ -87,4 +87,4 @@ Fotos del mundo del negocio (no del negocio, que es ficticio), vía Wikimedia Co
 - "El aguacate Hass" — Adriana Ornelas Bernal, CC BY-SA 4.0
 - "Cerros del occidente del valle de Aburrá" — Alejandro Bayer Tamayo, CC BY-SA 2.0
 
-Platos, modelos 3D, vídeo de la cocina, mapa, logo e iconos: hechos para este proyecto.
+Mapa, logo e iconos: hechos para este proyecto.

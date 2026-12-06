@@ -1,58 +1,50 @@
 [
- {
-  "file": "lulo-fruit-colombia-mb.jpg",
-  "title": "Lulo Fruit Colombia MB",
-  "creator": "Mark Benecke",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/w/index.php?curid=19057621",
-  "credit": "\"Lulo Fruit Colombia MB\" by Mark Benecke, CC BY-SA 3.0, via Wikimedia Commons"
- },
- {
-  "file": "solanum-quitoense-4.jpg",
-  "title": "Solanum quitoense 4",
-  "creator": "Franz Xaver",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/w/index.php?curid=65895438",
-  "credit": "\"Solanum quitoense 4\" by Franz Xaver, CC BY-SA 4.0, via Wikimedia Commons"
- },
- {
-  "file": "chenopodium-quinoa-red-faro-mhnt-bot-2007.jpg",
-  "title": "Chenopodium quinoa -red faro- MHNT.BOT.2007.43.66",
-  "creator": "Roger Culos",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/w/index.php?curid=43329432",
-  "credit": "\"Chenopodium quinoa -red faro- MHNT.BOT.2007.43.66\" by Roger Culos, CC BY-SA 3.0, via Wikimedia Commons"
- },
- {
-  "file": "canasta-de-guayaba-verde-en-la-plaza.jpg",
-  "title": "Canasta de guayaba verde en la plaza de mercado Minorista de Medellín",
-  "creator": "TEspiral",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/w/index.php?curid=127621004",
-  "credit": "\"Canasta de guayaba verde en la plaza de mercado Minorista de Medellín\" by TEspiral, CC BY-SA 4.0, via Wikimedia Commons"
- },
- {
-  "file": "metro-de-medellin-colombia.jpg",
-  "title": "Metro de Medellín, Colombia",
-  "creator": "Guía de Viajes Oficial de Medellín",
-  "license": "CC BY 2.0",
-  "page": "https://commons.wikimedia.org/w/index.php?curid=27445719",
-  "credit": "\"Metro de Medellín, Colombia\" by Guía de Viajes Oficial de Medellín, CC BY 2.0, via Wikimedia Commons"
- },
- {
-  "file": "el-aguacate-hass.jpg",
-  "title": "El aguacate Hass",
-  "creator": "Adriana Ornelas Bernal",
-  "license": "CC BY-SA 4.0",
-  "page": "https://commons.wikimedia.org/w/index.php?curid=84641243",
-  "credit": "\"El aguacate Hass\" by Adriana Ornelas Bernal, CC BY-SA 4.0, via Wikimedia Commons"
- },
- {
-  "file": "cerros-del-occidente-del-valle-de-aburra.jpg",
-  "title": "Cerros del occidente del valle de Aburrá - Flickr - Alejandro Bayer",
-  "creator": "Alejandro Bayer Tamayo from Armenia, Colombia",
-  "license": "CC BY-SA 2.0",
-  "page": "https://commons.wikimedia.org/w/index.php?curid=63398724",
-  "credit": "\"Cerros del occidente del valle de Aburrá - Flickr - Alejandro Bayer\" by Alejandro Bayer Tamayo from Armenia, Colombia, CC BY-SA 2.0, via Wikimedia Commons"
- }
+  {
+    "file": "solanum-quitoense-4.jpg",
+    "title": "Solanum quitoense 4",
+    "creator": "Franz Xaver",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=65895438",
+    "credit": "\"Solanum quitoense 4\" by Franz Xaver, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "file": "chenopodium-quinoa-red-faro-mhnt-bot-2007.jpg",
+    "title": "Chenopodium quinoa -red faro- MHNT.BOT.2007.43.66",
+    "creator": "Roger Culos",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=43329432",
+    "credit": "\"Chenopodium quinoa -red faro- MHNT.BOT.2007.43.66\" by Roger Culos, CC BY-SA 3.0, via Wikimedia Commons"
+  },
+  {
+    "file": "canasta-de-guayaba-verde-en-la-plaza.jpg",
+    "title": "Canasta de guayaba verde en la plaza de mercado Minorista de Medellín",
+    "creator": "TEspiral",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=127621004",
+    "credit": "\"Canasta de guayaba verde en la plaza de mercado Minorista de Medellín\" by TEspiral, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "file": "metro-de-medellin-colombia.jpg",
+    "title": "Metro de Medellín, Colombia",
+    "creator": "Guía de Viajes Oficial de Medellín",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=27445719",
+    "credit": "\"Metro de Medellín, Colombia\" by Guía de Viajes Oficial de Medellín, CC BY 2.0, via Wikimedia Commons"
+  },
+  {
+    "file": "el-aguacate-hass.jpg",
+    "title": "El aguacate Hass",
+    "creator": "Adriana Ornelas Bernal",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=84641243",
+    "credit": "\"El aguacate Hass\" by Adriana Ornelas Bernal, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "file": "cerros-del-occidente-del-valle-de-aburra.jpg",
+    "title": "Cerros del occidente del valle de Aburrá - Flickr - Alejandro Bayer",
+    "creator": "Alejandro Bayer Tamayo from Armenia, Colombia",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=63398724",
+    "credit": "\"Cerros del occidente del valle de Aburrá - Flickr - Alejandro Bayer\" by Alejandro Bayer Tamayo from Armenia, Colombia, CC BY-SA 2.0, via Wikimedia Commons"
+  }
 ]
