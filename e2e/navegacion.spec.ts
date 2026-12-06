@@ -115,7 +115,9 @@ test.describe("scroll y estructura", () => {
   test("reveal: un bloque fuera de pantalla está oculto y aparece al entrar @motion", async ({ page }, info) => {
     test.skip(info.project.name === "reduced-motion", "con reduced-motion no hay reveal");
     await page.goto("/es");
-    await page.waitForTimeout(800);
+    // Las escenas por debajo del héroe se crean con la primera interacción.
+    await page.mouse.wheel(0, 40);
+    await expect.poll(() => page.evaluate(() => window.__raiz?.motion)).toBe("ready");
     const block = page.locator("#plan-title");
     expect(Number(await block.evaluate((e) => getComputedStyle(e).opacity))).toBeLessThan(0.05);
     await block.scrollIntoViewIfNeeded();

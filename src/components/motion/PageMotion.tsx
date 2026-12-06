@@ -70,31 +70,6 @@ function usePageMotion(pathname: string) {
 
       if (reduced) return;
 
-      // Manifiesto: se enciende palabra por palabra con el scroll.
-      visible<HTMLElement>("[data-manifesto]").forEach((el) => {
-        const split = SplitText.create(el, { type: "words", wordsClass: "manifesto-word", aria: "none" });
-        gsap.fromTo(
-          split.words,
-          { opacity: 0.16 },
-          { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: 0.6 } },
-        );
-      });
-
-      // Reveals: opacidad + desplazamiento corto, una sola vez (al volver arriba no se ocultan). Solo opacity (no
-      // visibility) para que lo aún no revelado siga en el árbol de accesibilidad.
-      visible<HTMLElement>("[data-reveal]").forEach((el) => {
-        const kind = el.dataset.reveal;
-        const trigger = { trigger: el, start: "top 86%", once: true };
-        if (kind === "lines") {
-          const split = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "reveal-line", aria: "none" });
-          gsap.from(split.lines, { yPercent: 100, duration: motion.reveal, stagger: motion.stagger, ease: "raiz", scrollTrigger: trigger });
-        } else if (kind === "stagger") {
-          gsap.from(el.children, { y: 32, opacity: 0, duration: motion.reveal, stagger: 0.08, ease: "raiz", scrollTrigger: trigger });
-        } else {
-          gsap.from(el, { y: 28, opacity: 0, duration: motion.reveal, ease: "raiz", scrollTrigger: trigger });
-        }
-      });
-
       // Héroe: el bowl gira al entrar y los ingredientes llegan volando y se posan; al bajar, el bowl
       // sigue girando con el scroll y los ingredientes se separan a distinta velocidad (sin pin).
       const hero = visible<HTMLElement>(".hero")[0];
@@ -120,41 +95,88 @@ function usePageMotion(pathname: string) {
         gsap.fromTo(labels, { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: hero, start: "top top", end: "30% top", scrub: true } });
       }
 
-      // Giro con el scroll mientras la sección cruza la pantalla (bowls, cierre).
-      visible<HTMLElement>("[data-spin]").forEach((el) => {
-        const deg = Number(el.dataset.spin) || 30;
-        gsap.fromTo(el, { rotation: -deg }, { rotation: deg, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 } });
-      });
-      // Parallax vertical (en % de la altura propia).
-      visible<HTMLElement>("[data-parallax]").forEach((el) => {
-        const n = Number(el.dataset.parallax) || 10;
-        gsap.fromTo(el, { yPercent: n }, { yPercent: -n, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
-      });
-      // Fotos que se abren (recorte que crece) al entrar.
-      visible<HTMLElement>("[data-open-photo]").forEach((el) => {
-        gsap.fromTo(
-          el,
-          { clipPath: "inset(10% 14% 10% 14% round 2.5rem)" },
-          { clipPath: "inset(0% 0% 0% 0% round 1.5rem)", ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 25%", scrub: 0.5 } },
-        );
-        const img = el.querySelector("img");
-        if (img) gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 90%", end: "top 25%", scrub: 0.5 } });
-      });
+    });
 
+    // El resto de escenas (todas por debajo del primer pantallazo) se crea con la primera interacción y en
+    // tareas cortas: cada ScrollTrigger mide la página y, al cargar en móvil, eso bloqueaba el hilo.
+    const jobs: (() => void)[] = [];
+    if (!reduced) {
+      // Manifiesto: se enciende palabra por palabra con el scroll.
+      visible<HTMLElement>("[data-manifesto]").forEach((el) =>
+        jobs.push(() => {
+          const split = SplitText.create(el, { type: "words", wordsClass: "manifesto-word", aria: "none" });
+          gsap.fromTo(
+            split.words,
+            { opacity: 0.16 },
+            { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 45%", scrub: 0.6 } },
+          );
+        }),
+      );
+      // Reveals: opacidad + desplazamiento corto, una sola vez. Solo opacity (no visibility) para que lo
+      // aún no revelado siga en el árbol de accesibilidad.
+      visible<HTMLElement>("[data-reveal]").forEach((el) =>
+        jobs.push(() => {
+          const kind = el.dataset.reveal;
+          const trigger = { trigger: el, start: "top 86%", once: true };
+          if (kind === "lines") {
+            const split = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "reveal-line", aria: "none" });
+            gsap.from(split.lines, { yPercent: 100, duration: motion.reveal, stagger: motion.stagger, ease: "raiz", scrollTrigger: trigger });
+          } else if (kind === "stagger") {
+            gsap.from(el.children, { y: 32, opacity: 0, duration: motion.reveal, stagger: 0.08, ease: "raiz", scrollTrigger: trigger });
+          } else {
+            gsap.from(el, { y: 28, opacity: 0, duration: motion.reveal, ease: "raiz", scrollTrigger: trigger });
+          }
+        }),
+      );
+      // Giro con el scroll mientras la sección cruza la pantalla (bowls, cabeceras).
+      visible<HTMLElement>("[data-spin]").forEach((el) =>
+        jobs.push(() => {
+          const deg = Number(el.dataset.spin) || 30;
+          gsap.fromTo(el, { rotation: -deg }, { rotation: deg, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+        }),
+      );
+      // Parallax vertical (en % de la altura propia).
+      visible<HTMLElement>("[data-parallax]").forEach((el) =>
+        jobs.push(() => {
+          const n = Number(el.dataset.parallax) || 10;
+          gsap.fromTo(el, { yPercent: n }, { yPercent: -n, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+        }),
+      );
+      // Fotos que se abren (recorte que crece) al entrar.
+      visible<HTMLElement>("[data-open-photo]").forEach((el) =>
+        jobs.push(() => {
+          const st = { trigger: el, start: "top 90%", end: "top 25%", scrub: 0.5 };
+          gsap.fromTo(el, { clipPath: "inset(10% 14% 10% 14% round 2.5rem)" }, { clipPath: "inset(0% 0% 0% 0% round 1.5rem)", ease: "none", scrollTrigger: st });
+          const img = el.querySelector("img");
+          if (img) gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { ...st } });
+        }),
+      );
       // Footer: la marca sube por máscara
       const mark = visible(".footer-letter");
       if (mark.length) {
-        gsap.from(mark, { yPercent: 100, duration: motion.reveal, stagger: 0.07, ease: "raiz", scrollTrigger: { trigger: "[data-footer-mark]", start: "top 92%", once: true } });
+        jobs.push(() => {
+          gsap.from(mark, { yPercent: 100, duration: motion.reveal, stagger: 0.07, ease: "raiz", scrollTrigger: { trigger: "[data-footer-mark]", start: "top 92%", once: true } });
+        });
       }
-    });
-
-    // Las imágenes cambian alturas: refrescar al terminar de cargar.
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", refresh);
-    const t = window.setTimeout(refresh, 600);
+    }
+    let timer = 0;
+    const run = () => {
+      const t0 = performance.now();
+      while (jobs.length && performance.now() - t0 < 12) ctx.add(jobs.shift()!);
+      if (jobs.length) timer = window.setTimeout(run, 0);
+      else window.__raiz = { ...window.__raiz, motion: "ready" };
+    };
+    const starts = ["scroll", "wheel", "pointerdown", "touchstart", "keydown"] as const;
+    const start = () => {
+      starts.forEach((e) => window.removeEventListener(e, start));
+      if (!timer) timer = window.setTimeout(run, 0);
+    };
+    if (window.scrollY > 0 || location.hash) start();
+    else starts.forEach((e) => window.addEventListener(e, start, { passive: true }));
     return () => {
-      window.clearTimeout(t);
-      window.removeEventListener("load", refresh);
+      starts.forEach((e) => window.removeEventListener(e, start));
+      window.clearTimeout(timer);
+      jobs.length = 0;
       offs.forEach((off) => off());
       ctx.revert();
       html.removeAttribute("data-hero-ready");
@@ -165,7 +187,7 @@ function usePageMotion(pathname: string) {
 
 /**
  * Movimiento de la página. Vive dentro de cada página (no en el layout) para que sus efectos
- * corran después de hidratar el contenido: GSAP crea pin-spacers y atributos que no deben
+ * corran después de hidratar el contenido: GSAP crea envoltorios y atributos que no deben
  * existir mientras React compara el HTML del servidor.
  */
 export function PageMotion() {
