@@ -526,6 +526,14 @@ de la escena) para poder afirmar sobre animaciones sin depender de píxeles.
 
 ## Estado
 
-- **Hecho:** fases 0–5 con commit y pruebas en verde (`5ac1316`, `23b895a`, `e3878fe`, `e829ffe`, `9595248` y el de la fase 5).
-- **En curso:** fase 6 (páginas internas vivas).
-- **Siguiente:** fase 7 (SEO, axe, Lighthouse móvil), 8 (GitHub + Vercel + README).
+- **Fases 0–7 terminadas** (commits por fase). Suite E2E: 101 pruebas en 5 proyectos (escritorio, tablet,
+  móvil, reduced-motion, sin WebGL), verde dos veces seguidas. Lighthouse móvil en local: Performance 99–100,
+  Accesibilidad 100, Buenas prácticas 100, SEO 100 en las páginas medidas (portada, menú, planes, FAQ, EN).
+- Fase 7: OG 1200×630 por idioma (`assets-src/og.mjs`), sitemap con hreflang, robots, manifest, iconos;
+  axe sin violaciones serias/críticas en las 14 páginas (escritorio y móvil); en móvil three espera a la
+  primera interacción (TBT 850 → 140 ms); los reveals usan solo opacidad (el contenido sigue en el árbol
+  de accesibilidad); el héroe va envuelto para que el pin-spacer de GSAP no rompa el desmontaje de React.
+- Inspector del taste-skill: quedan avisos de estilo que se defienden (titular del manifiesto de origen
+  largo a propósito, crema de marca, pin del héroe leído como «texto cubierto», etiquetas de etapas ocultas
+  hasta pasar el ratón). El manifiesto de «Nosotros» arranca atenuado (contraste bajo hasta el scroll).
+- **Siguiente:** fase 8 (GitHub + Vercel + verificación en vivo + README).

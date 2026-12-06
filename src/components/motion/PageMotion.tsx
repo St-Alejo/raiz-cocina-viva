@@ -101,7 +101,7 @@ function usePageMotion(pathname: string) {
 
       // Manifiesto: se enciende palabra por palabra con el scroll.
       visible<HTMLElement>("[data-manifesto]").forEach((el) => {
-        const split = SplitText.create(el, { type: "words", wordsClass: "manifesto-word" });
+        const split = SplitText.create(el, { type: "words", wordsClass: "manifesto-word", aria: "none" });
         gsap.fromTo(
           split.words,
           { opacity: 0.16 },
@@ -109,17 +109,18 @@ function usePageMotion(pathname: string) {
         );
       });
 
-      // Reveals: opacidad + desplazamiento corto; se deshacen al volver arriba.
+      // Reveals: opacidad + desplazamiento corto; se deshacen al volver arriba. Solo opacity (no
+      // visibility) para que lo aún no revelado siga en el árbol de accesibilidad.
       visible<HTMLElement>("[data-reveal]").forEach((el) => {
         const kind = el.dataset.reveal;
         const trigger = { trigger: el, start: "top 86%", toggleActions: "play none none reverse" };
         if (kind === "lines") {
-          const split = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "reveal-line" });
+          const split = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "reveal-line", aria: "none" });
           gsap.from(split.lines, { yPercent: 100, duration: motion.reveal, stagger: motion.stagger, ease: "raiz", scrollTrigger: trigger });
         } else if (kind === "stagger") {
-          gsap.from(el.children, { y: 32, autoAlpha: 0, duration: motion.reveal, stagger: 0.08, ease: "raiz", scrollTrigger: trigger });
+          gsap.from(el.children, { y: 32, opacity: 0, duration: motion.reveal, stagger: 0.08, ease: "raiz", scrollTrigger: trigger });
         } else {
-          gsap.from(el, { y: 28, autoAlpha: 0, duration: motion.reveal, ease: "raiz", scrollTrigger: trigger });
+          gsap.from(el, { y: 28, opacity: 0, duration: motion.reveal, ease: "raiz", scrollTrigger: trigger });
         }
       });
 
@@ -128,7 +129,7 @@ function usePageMotion(pathname: string) {
       if (hero) {
         const title = hero.querySelector<HTMLElement>(".hero-title");
         if (title && !html.classList.contains("intro")) {
-          const split = SplitText.create(title, { type: "lines", mask: "lines" });
+          const split = SplitText.create(title, { type: "lines", mask: "lines", aria: "none" });
           gsap.from(split.lines, { yPercent: 100, duration: motion.reveal, stagger: motion.stagger, ease: "raiz", delay: 0.05 });
         }
         gsap.from(hero.querySelectorAll(".hero-chip"), { scale: 0.6, autoAlpha: 0, duration: 0.7, stagger: 0.12, delay: 0.5, ease: "back.out(1.6)" });

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import { ogImage, siteUrl } from "@/lib/site";
 import { locale as rootLocale } from "next/root-params";
 import { bricolage, instrument } from "../fonts";
 import { isLocale, locales } from "@/i18n/config";
@@ -18,13 +19,25 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!isLocale(current)) return {};
   const t = getDictionary(current);
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(siteUrl),
+    applicationName: "Raíz Cocina Viva",
     title: { default: t.meta.title, template: `%s · Raíz Cocina Viva` },
     description: t.meta.description,
     alternates: {
       canonical: `/${current}`,
       languages: { es: "/es", en: "/en", "x-default": "/es" },
     },
+    openGraph: {
+      type: "website",
+      siteName: "Raíz Cocina Viva",
+      title: t.meta.title,
+      description: t.meta.description,
+      url: `/${current}`,
+      locale: current === "es" ? "es_CO" : "en_US",
+      alternateLocale: current === "es" ? "en_US" : "es_CO",
+      images: [ogImage(current)],
+    },
+    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: [ogImage(current).url] },
   };
 }
 

@@ -52,3 +52,6 @@ next-env.d.ts
 
 # renders intermedios de Blender (se regeneran con assets-src/blender)
 /assets-src/renders/
+
+# informes del inspector de diseño (se regeneran)
+/.taste-skill/inspect/

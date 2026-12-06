@@ -13,11 +13,42 @@ const scenes = {
 export type SceneName = keyof typeof scenes;
 
 /**
+ * En equipos modestos (lite) three espera a la primera interacción: así no compite con la carga
+ * inicial ni bloquea el hilo mientras la persona solo mira el héroe.
+ */
+let interacted: Promise<void> | null = null;
+function firstInteraction(): Promise<void> {
+  interacted ??= new Promise((resolve) => {
+    const events = [
+      "pointerdown",
+      "touchstart",
+      "keydown",
+      "wheel",
+      "scroll",
+    ] as const;
+    const done = () => {
+      events.forEach((e) => window.removeEventListener(e, done));
+      resolve();
+    };
+    events.forEach((e) =>
+      window.addEventListener(e, done, { once: true, passive: true }),
+    );
+  });
+  return interacted;
+}
+
+/**
  * Monta una escena 3D encima de su respaldo (imagen o SVG que ya está en el HTML). three solo se
  * descarga si el dispositivo puede (capability ≠ static) y cuando la sección está a ≤ 150 vh.
  * Al estar lista marca el contenedor con data-3d="ready" y el CSS funde el respaldo.
  */
-export function Lazy3D({ scene, className = "" }: { scene: SceneName; className?: string }) {
+export function Lazy3D({
+  scene,
+  className = "",
+}: {
+  scene: SceneName;
+  className?: string;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const [cap, setCap] = useState<Capability>("static");
   const [near, setNear] = useState(false);
@@ -36,8 +67,13 @@ export function Lazy3D({ scene, className = "" }: { scene: SceneName; className?
           setCap(c);
           setNear(true);
         };
-        if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 1200 });
-        else setTimeout(start, 200);
+        const idle = () => {
+          if ("requestIdleCallback" in window)
+            window.requestIdleCallback(start, { timeout: 1200 });
+          else setTimeout(start, 200);
+        };
+        if (c === "lite") void firstInteraction().then(idle);
+        else idle();
       },
       { rootMargin: "150% 0px" },
     );
@@ -47,7 +83,12 @@ export function Lazy3D({ scene, className = "" }: { scene: SceneName; className?
 
   const Scene = scenes[scene];
   return (
-    <div ref={host} className={`three-host pointer-events-none absolute inset-0 ${className}`} data-3d-host={scene} aria-hidden="true">
+    <div
+      ref={host}
+      className={`three-host pointer-events-none absolute inset-0 ${className}`}
+      data-3d-host={scene}
+      aria-hidden="true"
+    >
       {near && (
         <Scene
           lite={cap === "lite"}

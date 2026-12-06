@@ -33,7 +33,10 @@ export default async function PlansPage() {
   return (
     <>
       <PageHeader title={p.title} lead={p.lead} image="/img/platos/res-hogao.webp" disc="#F4C534" />
-      <section aria-label={p.title} className="bg-crema px-gutter pb-24">
+      <section aria-labelledby="planes-lista" className="bg-crema px-gutter pb-24">
+        <h2 id="planes-lista" className="sr-only">
+          {t.plans.title}
+        </h2>
         <PlanCards cards={cards} labels={{ choose: t.plans.choose, previous: t.a11y.previous, next: t.a11y.next, drag: t.plans.drag, newTab: t.a11y.newTab }} />
       </section>
       <section aria-labelledby="como-funciona" className="bg-selva px-gutter py-24 text-crema lg:py-32">

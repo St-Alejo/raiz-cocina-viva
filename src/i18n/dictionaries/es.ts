@@ -9,7 +9,7 @@ const es = {
       builder: { title: "Arma tu bowl", description: "Elige base, proteína, toppings y salsa. Te mostramos precio y calorías y lo pides por WhatsApp." },
       coverage: { title: "Cobertura y domicilios", description: "Barrios, horarios y costo de domicilio en El Poblado, Laureles, Envigado, Belén y Sabaneta." },
       about: { title: "Nosotros", description: "Una cocina en Laureles, seis cocineros y productores de Antioquia y Nariño." },
-      faq: { title: "Preguntas frecuentes", description: "Pedidos, horarios, pagos, envases y planes de Raíz." },
+      faq: { title: "Preguntas frecuentes", description: "Pedidos por WhatsApp, horarios de entrega, pagos, envases retornables y planes semanales de Raíz en Medellín." },
     },
   },
   a11y: {
@@ -21,7 +21,7 @@ const es = {
     play: "Reproducir vídeo",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
-    home: "Raíz, ir a la portada",
+    home: ", ir a la portada",
     newTab: "(se abre en WhatsApp)",
   },
   nav: {

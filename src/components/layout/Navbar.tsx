@@ -24,8 +24,9 @@ export async function Navbar() {
   return (
     <header className="site-header fixed inset-x-0 top-0 z-50 bg-crema text-selva" data-header>
       <div className="flex h-18 items-center justify-between gap-4 px-gutter lg:h-20">
-        <Link href={href(locale, "home")} aria-label={t.a11y.home} className="text-[2.1rem]">
+        <Link href={href(locale, "home")} className="text-[2.1rem]">
           <Logo />
+          <span className="sr-only">{t.a11y.home}</span>
         </Link>
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-1">

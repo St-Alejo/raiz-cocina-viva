@@ -11,7 +11,7 @@ const en: Dictionary = {
       builder: { title: "Build your bowl", description: "Pick a base, protein, toppings and sauce. See price and calories, then order on WhatsApp." },
       coverage: { title: "Delivery areas", description: "Neighbourhoods, times and delivery fees in El Poblado, Laureles, Envigado, Belén and Sabaneta." },
       about: { title: "About us", description: "One kitchen in Laureles, six cooks and growers from Antioquia and Nariño." },
-      faq: { title: "FAQ", description: "Orders, times, payments, containers and plans at Raíz." },
+      faq: { title: "FAQ", description: "WhatsApp orders, delivery times, payments, returnable containers and weekly plans at Raíz in Medellín." },
     },
   },
   a11y: {
@@ -23,7 +23,7 @@ const en: Dictionary = {
     play: "Play video",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    home: "Raíz, go home",
+    home: ", go home",
     newTab: "(opens WhatsApp)",
   },
   nav: {
