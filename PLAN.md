@@ -542,6 +542,21 @@ de la escena) para poder afirmar sobre animaciones sin depender de píxeles.
 - **Pendiente (opcional):** conectar el repo a Vercel para despliegues automáticos; el manifiesto de
   «Nosotros» baja Accesibilidad a 96 mientras está atenuado.
 
+- **Rediseño v2 (dic. 2026), desplegado:** dirección fotográfica sobre escenario oscuro (ver sección
+  siguiente). Fuera three.js/R3F, modelos, vídeo, discos y etapas; 12 fotos de platos, 3 bowls recortados,
+  ingredientes y escenas generados con GPT Image (≈15 imágenes nuevas, sin vídeo ni Seedance). Ninguna
+  imagen pasa de 300 KB. Las escenas de scroll se crean con la primera interacción, en tareas ≤12 ms.
+  E2E: 102 pruebas en 4 proyectos (sin el de WebGL), verde dos veces en local y dos contra la URL en vivo.
+  Lighthouse móvil en vivo: Performance 99–100, Accesibilidad 100, Buenas prácticas 100, SEO 100
+  (portada ×3, menú, planes, arma tu bowl, EN); LCP 1,3–1,6 s, CLS 0. En local la portada da 69–90 con
+  mucha varianza (la máquina estaba cargada por otra sesión). Capturas antes/después en
+  `research/capturas/v2/` (ignoradas por git).
+- **Inspector tras la v2 (avisos que se defienden):** degradado radial muy suave del escenario oscuro
+  (pedido por la dirección de arte), manifiesto de origen como frase larga a propósito, crema de marca,
+  textos de las metas cerradas leídos como «cubiertos», carrusel de planes que llega al borde en tablet.
+- **Pendiente:** el bowl de «Arma tu bowl» sigue siendo un disco plano ilustrado (no foto); un vídeo real
+  de cocina daría el último salto frente a referentes con footage.
+
 ## Rediseño v2 (dirección fotográfica)
 
 Origen: `docs/REDISENO-V2.md`. Steven comparó la v1 con eatnaked.co y la ve muy por debajo.

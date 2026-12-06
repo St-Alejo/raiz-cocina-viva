@@ -49,10 +49,11 @@
 - SEO: metadatos por página, hreflang, Open Graph por idioma, sitemap, robots, manifest.
 
 ## Calidad
-- **E2E (Playwright):** pruebas en 4 proyectos (escritorio 1440, tablet 768, móvil 390, reduced-motion):
+- **E2E (Playwright):** 102 pruebas en 4 proyectos (escritorio 1440, tablet 768, móvil 390, reduced-motion):
   axe (WCAG 2.1 AA, sin violaciones serias ni críticas en las 14 páginas), héroe completo sin JavaScript,
-  giro del bowl con el scroll, pesos de imágenes, navegación rápida y cambio de idioma.
-- **Lighthouse móvil:** ver la sección «Estado» de `PLAN.md` para las cifras de la última medición.
+  giro del bowl con el scroll, pesos de imágenes, navegación rápida y cambio de idioma; en verde dos veces en local y contra la URL en vivo.
+- **Lighthouse móvil (en vivo):** Performance 99–100, Accesibilidad 100, Buenas prácticas 100, SEO 100
+  en portada, menú, planes, arma tu bowl y EN; LCP 1,3–1,6 s y CLS 0.
 
 ## Correr en local
 ```bash
