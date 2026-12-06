@@ -8,19 +8,20 @@ export async function Kitchen() {
   const k = t.kitchen;
   return (
     <section id="cocina" aria-labelledby="cocina-title" className="bg-noche px-gutter py-24 text-crema lg:py-36" data-theme="dark">
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-        <h2 id="cocina-title" className="text-[clamp(3rem,1.6rem+6vw,8rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-papel lg:col-span-7" data-reveal>
-          {k.title}
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-end" data-flip-photo>
+        <h2 id="cocina-title" className="text-[clamp(3rem,1.6rem+6vw,8rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-papel lg:col-span-8" data-reveal>
+          {k.title}{" "}
+          <span aria-hidden="true" className="hidden aspect-[16/10] w-[clamp(7rem,13vw,13rem)] translate-y-[0.06em] align-baseline lg:inline-block" data-flip-slot />
         </h2>
-        <p className="max-w-[42ch] text-lead text-crema/80 lg:col-span-5" data-reveal>
+        <p className="max-w-[42ch] text-lead text-crema/80 lg:col-span-4" data-reveal>
           {k.text}
         </p>
+        <figure className="relative aspect-[4/5] sm:aspect-[16/9] lg:col-span-12 lg:mt-4" data-flip-target>
+          <div className="absolute left-0 top-0 h-full w-full overflow-hidden rounded-[1.5rem]" data-flip-el>
+            <Image src="/img/v2/cocina.webp" alt={k.photoAlt} fill sizes="(min-width: 1024px) 94vw, 100vw" className="object-cover object-[60%_50%]" />
+          </div>
+        </figure>
       </div>
-      <figure className="relative mt-12 overflow-hidden rounded-[1.5rem] lg:mt-16" data-open-photo>
-        <div className="relative aspect-[4/5] sm:aspect-[16/9]">
-          <Image src="/img/v2/cocina.webp" alt={k.photoAlt} fill sizes="(min-width: 1024px) 94vw, 100vw" className="object-cover object-[60%_50%]" />
-        </div>
-      </figure>
       <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:items-end">
         <dl className="grid grid-cols-3 gap-4 lg:col-span-8" data-reveal="stagger">
           {k.facts.map((f) => (

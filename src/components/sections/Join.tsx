@@ -18,9 +18,9 @@ export async function Join() {
         </h2>
         <div className="mt-14 lg:mt-20">
           <DragTrack labels={{ previous: t.a11y.previous, next: t.a11y.next, drag: t.plans.drag, region: j.testimonials }}>
-        <ul className="testimonials flex items-start gap-8 lg:gap-12" data-testimonials>
+        <ul className="testimonials flex items-start gap-8 lg:gap-12" data-testimonials data-reveal="slide">
           {testimonios.map((x, i) => (
-            <li key={x.autor} className={`testimonial relative w-[min(80vw,400px)] shrink-0 select-none lg:w-[36vw] lg:max-w-[540px] ${i === 1 ? "lg:mt-24" : ""}`} data-reveal>
+            <li key={x.autor} className={`testimonial relative w-[min(80vw,400px)] shrink-0 select-none lg:w-[36vw] lg:max-w-[540px] ${i === 1 ? "lg:mt-24" : ""}`}>
               <div className="relative aspect-square w-[72%] overflow-hidden rounded-full bg-selva">
                 <Image src={x.imagen} alt="" fill sizes="(min-width: 1024px) 26vw, 70vw" className="pointer-events-none object-cover" draggable={false} />
               </div>

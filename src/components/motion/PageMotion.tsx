@@ -70,31 +70,12 @@ function usePageMotion(pathname: string) {
 
       if (reduced) return;
 
-      // Héroe: el bowl gira al entrar y los ingredientes llegan volando y se posan; al bajar, el bowl
-      // sigue girando con el scroll y los ingredientes se separan a distinta velocidad (sin pin).
+      // Héroe: el titular entra al cargar; el bowl se llena con el scroll (ScrollSequence).
       const hero = visible<HTMLElement>(".hero")[0];
       if (hero) {
-        const plate = hero.querySelector("[data-hero-bowl] img");
-        const bowl = hero.querySelector("[data-hero-bowl]");
-        const ings = gsap.utils.toArray<HTMLElement>(hero.querySelectorAll("[data-hero-ing]"));
-        const labels = hero.querySelectorAll("[data-hero-label]");
-        const tl = gsap.timeline({ defaults: { ease: "raiz" } });
-        tl.fromTo(hero.querySelectorAll(".hero-line"), { yPercent: 35, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.12 }, 0)
-          .fromTo(plate, { rotation: -80, scale: 0.92 }, { rotation: 0, scale: 1, duration: 1.6, ease: "power3.out" }, 0)
-          .fromTo(
-            ings,
-            { xPercent: (i) => Number(ings[i].dataset.dx), yPercent: (i) => Number(ings[i].dataset.dy), rotation: (i) => (i % 2 ? 70 : -70), opacity: 0 },
-            { xPercent: 0, yPercent: 0, rotation: 0, opacity: 1, duration: 1.2, stagger: 0.09, ease: "back.out(1.15)" },
-            0.25,
-          )
-          .fromTo(labels, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: "power2.out" }, 1.05);
+        gsap.fromTo(hero.querySelectorAll(".hero-line"), { yPercent: 35, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: "raiz" });
         html.setAttribute("data-hero-ready", "");
-        const scrub = { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 };
-        gsap.to(bowl, { rotation: 110, ease: "none", scrollTrigger: scrub });
-        ings.forEach((el, i) => gsap.to(el, { y: () => -(60 + i * 45), ease: "none", scrollTrigger: { ...scrub } }));
-        gsap.fromTo(labels, { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: hero, start: "top top", end: "30% top", scrub: true } });
       }
-
     });
 
     // El resto de escenas (todas por debajo del primer pantallazo) se crea con la primera interacción y en
@@ -121,6 +102,12 @@ function usePageMotion(pathname: string) {
           if (kind === "lines") {
             const split = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "reveal-line", aria: "none" });
             gsap.from(split.lines, { yPercent: 100, duration: motion.reveal, stagger: motion.stagger, ease: "raiz", scrollTrigger: trigger });
+          } else if (kind === "slide") {
+            // Testimonios: llegan desde la derecha con frenada larga.
+            gsap.from(el.children, { x: 300, opacity: 0, duration: 1.5, stagger: 0.1, ease: "power4.out", scrollTrigger: trigger });
+          } else if (kind === "elastic") {
+            // Cartas de planes: suben y encajan con rebote elástico.
+            gsap.from(el, { y: 150, opacity: 0, duration: 1.2, ease: "elastic.out(1, 1)", scrollTrigger: trigger });
           } else if (kind === "stagger") {
             gsap.from(el.children, { y: 32, opacity: 0, duration: motion.reveal, stagger: 0.08, ease: "raiz", scrollTrigger: trigger });
           } else {
@@ -142,13 +129,29 @@ function usePageMotion(pathname: string) {
           gsap.fromTo(el, { yPercent: n }, { yPercent: -n, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
         }),
       );
-      // Fotos que se abren (recorte que crece) al entrar.
-      visible<HTMLElement>("[data-open-photo]").forEach((el) =>
+      // Miniatura incrustada en el titular que crece hasta ocupar el ancho (solo en escritorio).
+      visible<HTMLElement>("[data-flip-photo]").forEach((el) =>
         jobs.push(() => {
-          const st = { trigger: el, start: "top 90%", end: "top 25%", scrub: 0.5 };
-          gsap.fromTo(el, { clipPath: "inset(10% 14% 10% 14% round 2.5rem)" }, { clipPath: "inset(0% 0% 0% 0% round 1.5rem)", ease: "none", scrollTrigger: st });
-          const img = el.querySelector("img");
-          if (img) gsap.fromTo(img, { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { ...st } });
+          const slot = el.querySelector<HTMLElement>("[data-flip-slot]");
+          const target = el.querySelector<HTMLElement>("[data-flip-target]");
+          const photo = el.querySelector<HTMLElement>("[data-flip-el]");
+          if (!slot || !target || !photo) return;
+          const mm = gsap.matchMedia();
+          mm.add("(min-width: 1024px)", () => {
+            const from = () => {
+              const a = slot.getBoundingClientRect();
+              const b = target.getBoundingClientRect();
+              return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height };
+            };
+            const st = { trigger: target, start: "top 92%", end: "top 22%", scrub: 1, invalidateOnRefresh: true };
+            gsap.fromTo(
+              photo,
+              { x: () => from().x, y: () => from().y, width: () => from().w, height: () => from().h, borderRadius: 12 },
+              { x: 0, y: 0, width: () => target.offsetWidth, height: () => target.offsetHeight, borderRadius: 24, ease: "none", scrollTrigger: st },
+            );
+            const img = photo.querySelector("img");
+            if (img) gsap.fromTo(img, { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: { ...st } });
+          });
         }),
       );
       // Footer: la marca sube por máscara

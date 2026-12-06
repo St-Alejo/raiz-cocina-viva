@@ -71,14 +71,14 @@ export function PlanCards({
     });
   };
 
-  // Lleva el abanico a la carta activa con el rebote de marca.
+  // Lleva el abanico a la carta activa con un encaje elástico.
   useEffect(() => {
     setupGsap();
     activeRef.current = active;
     const tween = gsap.to(pos.current, {
       value: active,
       duration: prefersReducedMotion() ? 0 : 0.8,
-      ease: "back.out(1.4)",
+      ease: "elastic.out(1, 1)",
       overwrite: true,
       onUpdate: () => paint(pos.current.value),
     });
@@ -127,7 +127,7 @@ export function PlanCards({
             gsap.to(pos.current, {
               value: target,
               duration: 0.8,
-              ease: "back.out(1.4)",
+              ease: "elastic.out(1, 1)",
               onUpdate: () => paint(pos.current.value),
             });
           } else setActive(target);
@@ -153,6 +153,7 @@ export function PlanCards({
         ref={stage}
         role="group"
         aria-label={cards.map((c) => c.name).join(" · ")}
+        data-reveal="elastic"
         className="plan-stage relative grid cursor-grab touch-pan-y select-none justify-items-center active:cursor-grabbing"
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") {
