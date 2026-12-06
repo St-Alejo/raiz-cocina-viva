@@ -18,6 +18,13 @@ export async function Hero() {
       <div className="hero-grid relative mx-auto grid min-h-[calc(100svh-4.5rem)] px-gutter pb-14 lg:min-h-[calc(100svh-5rem)] lg:pb-16">
         <div className="hero-disc" aria-hidden="false">
           <div className="hero-disc-color" data-hero-disc />
+          <div className="hero-curtain" data-intro aria-hidden="true">
+            <svg viewBox="0 0 40 40" className="w-[18%] text-lulo">
+              <path d="M19 38c.4-7 .9-12 1.8-17" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeDasharray="120" />
+              <path d="M21 22C19 11 9 6 2 8c1 9 9 15 19 14Z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeDasharray="120" />
+              <path d="M21.4 19C23 9 31 3 38 4c-.2 9-7 15-16.6 15Z" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeDasharray="120" />
+            </svg>
+          </div>
           <div className="hero-bowl" data-hero-bowl>
             <Image
               src="/img/platos/lulo-lima.webp"

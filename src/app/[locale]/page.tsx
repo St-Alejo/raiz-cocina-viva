@@ -8,6 +8,7 @@ import { Kitchen } from "@/components/sections/Kitchen";
 import { Origin } from "@/components/sections/Origin";
 import { Plans } from "@/components/sections/Plans";
 import { ToYourTable } from "@/components/sections/ToYourTable";
+import { PageMotion } from "@/components/motion/PageMotion";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       <Kitchen />
       <ToYourTable />
       <Join />
+      <PageMotion />
     </>
   );
 }

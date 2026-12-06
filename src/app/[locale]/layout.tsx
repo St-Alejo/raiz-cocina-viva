@@ -6,6 +6,7 @@ import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -39,7 +40,15 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   const t = getDictionary(current);
 
   return (
-    <html lang={current} className={`${bricolage.variable} ${instrument.variable}`}>
+    <html lang={current} suppressHydrationWarning className={`${bricolage.variable} ${instrument.variable}`}>
+      <head>
+        <script
+            // Intro solo en la primera visita de la sesión y sin reduced-motion; se decide antes de pintar.
+            dangerouslySetInnerHTML={{
+              __html: `try{if(!sessionStorage.getItem("raiz-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]nointro/.test(location.search))document.documentElement.classList.add("intro")}catch(e){}`,
+            }}
+          />
+      </head>
       <body className="min-h-dvh bg-crema text-tinta">
         <a
           href="#contenido"
@@ -52,6 +61,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
           {children}
         </main>
         <Footer />
+        <MotionProvider />
       </body>
     </html>
   );

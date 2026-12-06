@@ -208,3 +208,15 @@ html[data-menu-open] { overflow: hidden; }
 @media (min-width: 1024px) {
   .goal-panel[data-open="false"] .goal-trigger > span:first-child { font-size: clamp(1.5rem, 0.9rem + 1.1vw, 2.1rem); overflow-wrap: anywhere; }
 }
+
+/* Intro: telón circular sobre el disco del héroe (respaldo CSS por si el JS no llega) */
+.hero-curtain { display: none; }
+.intro .hero-curtain {
+  position: absolute; inset: -1px; z-index: 5; display: grid; place-items: center;
+  border-radius: 9999px; background: var(--color-selva);
+  animation: intro-fallback 0s linear 3s forwards;
+}
+@keyframes intro-fallback { to { visibility: hidden; } }
+
+.reveal-line { padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.site-header { will-change: transform; }

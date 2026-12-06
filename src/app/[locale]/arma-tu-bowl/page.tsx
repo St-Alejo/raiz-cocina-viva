@@ -5,6 +5,7 @@ import { pageMetadata } from "@/i18n/metadata";
 import { getT } from "@/i18n/server";
 import { formatCOP } from "@/lib/format";
 import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
+import { PageMotion } from "@/components/motion/PageMotion";
 
 export const generateMetadata = () => pageMetadata("builder");
 
@@ -39,6 +40,7 @@ export default async function BuilderPage() {
           template: b.whatsappText("{lines}", "{price}", "{kcal}"),
         }}
       />
+      <PageMotion />
     </>
   );
 }

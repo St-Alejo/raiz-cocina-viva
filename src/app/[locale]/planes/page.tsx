@@ -5,6 +5,7 @@ import { pageMetadata } from "@/i18n/metadata";
 import { getT } from "@/i18n/server";
 import { formatCOP } from "@/lib/format";
 import { whatsappLink } from "@/lib/whatsapp";
+import { PageMotion } from "@/components/motion/PageMotion";
 
 export const generateMetadata = () => pageMetadata("plans");
 
@@ -51,6 +52,7 @@ export default async function PlansPage() {
           ))}
         </ol>
       </section>
+      <PageMotion />
     </>
   );
 }

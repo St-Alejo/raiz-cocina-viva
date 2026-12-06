@@ -5,6 +5,7 @@ import { pageMetadata } from "@/i18n/metadata";
 import { getT } from "@/i18n/server";
 import { formatCOP, formatNumber } from "@/lib/format";
 import { whatsappLink } from "@/lib/whatsapp";
+import { PageMotion } from "@/components/motion/PageMotion";
 
 export const generateMetadata = () => pageMetadata("menu");
 
@@ -36,6 +37,7 @@ export default async function MenuPage() {
         categories={categorias.map((c) => ({ id: c.id, label: c.label[locale] }))}
         labels={{ search: m.search, empty: m.empty, order: m.order, newTab: t.a11y.newTab, results: Array.from({ length: menu.length + 1 }, (_, n) => m.results(n)) }}
       />
+      <PageMotion />
     </>
   );
 }

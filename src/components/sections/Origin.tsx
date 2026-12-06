@@ -13,7 +13,7 @@ export async function Origin() {
   const { t } = await getT();
   const o = t.origin;
   return (
-    <section id="origen" data-stage="1" aria-labelledby="origen-title" className="bg-crema px-gutter py-24 lg:py-36">
+    <section id="origen" data-stage="1" aria-labelledby="origen-title" className="relative z-10 bg-crema px-gutter py-24 lg:py-36">
       <p className="statement max-w-[30ch] font-display text-[clamp(1.75rem,0.9rem+3.1vw,3.7rem)] font-bold leading-[1.1] tracking-[-0.02em] text-selva" data-reveal="lines">
         {o.before} <Thumb src="/img/mundo/lulo.jpg" alt="" />
         {o.lulo} {o.middle} <Thumb src="/img/mundo/aguacate-hass.jpg" alt="" />

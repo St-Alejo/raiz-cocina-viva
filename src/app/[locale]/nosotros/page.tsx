@@ -2,6 +2,7 @@ import Image from "next/image";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { pageMetadata } from "@/i18n/metadata";
 import { getT } from "@/i18n/server";
+import { PageMotion } from "@/components/motion/PageMotion";
 
 export const generateMetadata = () => pageMetadata("about");
 
@@ -46,6 +47,7 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
+      <PageMotion />
     </>
   );
 }
