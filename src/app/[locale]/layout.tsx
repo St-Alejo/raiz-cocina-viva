@@ -4,6 +4,8 @@ import { locale as rootLocale } from "next/root-params";
 import { bricolage, instrument } from "../fonts";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import "../globals.css";
 
 export function generateStaticParams() {
@@ -45,7 +47,11 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
         >
           {t.a11y.skip}
         </a>
-        {children}
+        <Navbar />
+        <main id="contenido" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

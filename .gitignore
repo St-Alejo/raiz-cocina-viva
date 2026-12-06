@@ -49,3 +49,6 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# renders intermedios de Blender (se regeneran con assets-src/blender)
+/assets-src/renders/

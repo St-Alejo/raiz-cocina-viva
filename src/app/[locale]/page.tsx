@@ -1,14 +1,27 @@
-import { locale as rootLocale } from "next/root-params";
-import { isLocale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/get-dictionary";
+import { StageDots } from "@/components/layout/StageDots";
+import { BowlShowcase } from "@/components/sections/BowlShowcase";
+import { Coverage } from "@/components/sections/Coverage";
+import { Goals } from "@/components/sections/Goals";
+import { Hero } from "@/components/sections/Hero";
+import { Join } from "@/components/sections/Join";
+import { Kitchen } from "@/components/sections/Kitchen";
+import { Origin } from "@/components/sections/Origin";
+import { Plans } from "@/components/sections/Plans";
+import { ToYourTable } from "@/components/sections/ToYourTable";
 
-export default async function Home() {
-  const current = await rootLocale();
-  const t = getDictionary(isLocale(current) ? current : "es");
+export default function Home() {
   return (
-    <main id="contenido" className="px-gutter py-24">
-      <h1 className="text-hero text-selva">{t.meta.title}</h1>
-      <p className="mt-8 max-w-[52ch] text-lead">{t.meta.description}</p>
-    </main>
+    <>
+      <StageDots />
+      <Hero />
+      <Origin />
+      <Goals />
+      <Coverage />
+      <Plans />
+      <BowlShowcase />
+      <Kitchen />
+      <ToYourTable />
+      <Join />
+    </>
   );
 }

@@ -8,7 +8,7 @@ export default async function NotFound() {
   const current = isLocale(raw) ? raw : "es";
   const t = getDictionary(current).notFound;
   return (
-    <main id="contenido" className="grid min-h-dvh place-items-center bg-selva px-gutter text-center text-papel">
+    <div className="grid min-h-[80vh] place-items-center pt-20 bg-selva px-gutter text-center text-papel">
       <div>
         <h1 className="text-h2">{t.title}</h1>
         <p className="mt-6 text-lead text-niebla">{t.body}</p>
@@ -16,6 +16,6 @@ export default async function NotFound() {
           {t.back}
         </Link>
       </div>
-    </main>
+    </div>
   );
 }
