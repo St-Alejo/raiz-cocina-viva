@@ -62,21 +62,18 @@ test.describe("vitrina del bowl", () => {
 });
 
 test.describe("la cocina", () => {
-  test("el vídeo se carga al acercarse y tiene pausa", async ({ page }, info) => {
+  test("la foto de la cocina se abre al entrar @motion", async ({ page }, info) => {
     await page.goto("/es");
-    const video = page.locator("[data-kitchen-video]");
-    await expect(video.locator("source")).toHaveCount(0);
-    await video.scrollIntoViewIfNeeded();
-    await expect(video.locator("source")).toHaveCount(2);
-    const toggle = page.locator("[data-kitchen-toggle]");
+    const photo = page.locator("[data-open-photo]").first();
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo.locator("img")).toHaveJSProperty("complete", true, { timeout: 8000 });
+    const clip = () => photo.evaluate((e) => getComputedStyle(e).clipPath);
     if (info.project.name === "reduced-motion") {
-      await expect(toggle).toHaveAttribute("aria-label", "Reproducir vídeo");
+      expect(await clip()).toBe("none");
       return;
     }
-    await expect(toggle).toHaveAttribute("aria-label", "Pausar vídeo", { timeout: 8000 });
-    await toggle.click();
-    await expect(toggle).toHaveAttribute("aria-label", "Reproducir vídeo");
-    expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await page.evaluate(() => window.scrollBy(0, window.innerHeight * 0.6));
+    await expect.poll(clip, { timeout: 4000 }).toMatch(/inset\(0(px|%)?/);
   });
 });
 

@@ -17,9 +17,9 @@ test.describe("menú con filtros", () => {
     expect(vegan).toBeLessThan(total);
     await page.locator("[data-filter='todos']").click();
     await expect(items).toHaveCount(total);
-    await page.locator("[data-menu-search]").fill("trucha");
+    await page.locator("[data-menu-search]").fill("tilapia");
     await expect.poll(() => items.count()).toBeGreaterThan(0);
-    await expect(items.first()).toContainText(/trucha/i);
+    await expect(items.first()).toContainText(/tilapia/i);
     await page.locator("[data-menu-search]").fill("zzzz");
     await expect(items).toHaveCount(0);
     await expect(page.locator("[data-menu-count]")).not.toBeEmpty();

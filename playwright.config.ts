@@ -23,8 +23,7 @@ export default defineConfig({
   projects: [
     {
       name: "desktop",
-      // Chrome sin GPU solo ofrece WebGL por software con este flag (escenas 3D en CI).
-      use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1440, height: 900 }, launchOptions: { args: ["--enable-unsafe-swiftshader"] } },
+      use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 1440, height: 900 } },
     },
     { name: "tablet", use: { ...devices["Desktop Chrome"], ...chrome, viewport: { width: 768, height: 1024 }, hasTouch: true } },
     { name: "mobile", use: { ...devices["Pixel 7"], ...chrome, viewport: { width: 390, height: 844 } } },
@@ -32,15 +31,6 @@ export default defineConfig({
       name: "reduced-motion",
       use: { ...devices["Desktop Chrome"], ...chrome, reducedMotion: "reduce" },
       grep: /@a11y|@motion/,
-    },
-    {
-      name: "no-webgl",
-      use: {
-        ...devices["Desktop Chrome"],
-        ...chrome,
-        launchOptions: { args: ["--disable-webgl", "--disable-webgl2", "--disable-3d-apis"] },
-      },
-      grep: /@webgl/,
     },
   ],
 });

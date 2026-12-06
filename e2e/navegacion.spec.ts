@@ -122,31 +122,51 @@ test.describe("scroll y estructura", () => {
     await expect.poll(() => block.evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 2500 }).toBeGreaterThan(0.99);
   });
 
-  test("el indicador lateral marca la etapa de la sección visible", async ({ page }, info) => {
-    test.skip(info.project.name !== "desktop", "el indicador solo existe ≥ 1024 px");
+  test("el bowl del héroe gira con el scroll @motion", async ({ page }, info) => {
     await page.goto("/es");
-    await page.evaluate(() => document.querySelector("#barrio")!.scrollIntoView());
-    await expect(page.locator('[data-stage-link="3"]')).toHaveAttribute("aria-current", "step", { timeout: 4000 });
+    const bowl = page.locator("[data-hero-bowl]");
+    const angle = () => bowl.evaluate((e) => {
+      const m = new DOMMatrix(getComputedStyle(e).transform);
+      return Math.round((Math.atan2(m.b, m.a) * 180) / Math.PI);
+    });
+    await page.waitForTimeout(400);
+    await page.mouse.wheel(0, 500);
+    if (info.project.name === "reduced-motion") {
+      await page.waitForTimeout(600);
+      expect(await angle()).toBe(0);
+      return;
+    }
+    await expect.poll(angle, { timeout: 4000 }).toBeGreaterThan(10);
   });
 });
 
-test.describe("intro", () => {
-  test("aparece en la primera visita y no en la segunda", async ({ page }, info) => {
-    test.skip(info.project.name === "reduced-motion", "sin intro con reduced-motion");
+test.describe("héroe", () => {
+  test("los ingredientes entran y se posan con su etiqueta", async ({ page }) => {
     await page.goto("/es");
-    await expect(page.locator("html")).toHaveClass(/intro/);
-    await expect(page.locator("html")).not.toHaveClass(/intro/, { timeout: 4000 });
-    await page.goto("/es/menu");
+    const ings = page.locator("[data-hero-ing]");
+    await expect(ings).toHaveCount(5);
+    await expect.poll(() => ings.evaluateAll((els) => els.every((e) => Number(getComputedStyle(e).opacity) > 0.99)), { timeout: 4000 }).toBe(true);
+    await expect(page.locator("[data-hero-label]")).toHaveCount(3);
+    await expect(page.locator("[data-hero-label]").first()).toContainText("Jardín");
+  });
+
+  test("sin JavaScript el héroe se ve completo", async ({ browser }, info) => {
+    test.skip(info.project.name !== "desktop", "basta con un proyecto");
+    const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
     await page.goto("/es");
-    await expect(page.locator("html")).not.toHaveClass(/intro/);
+    await expect(page.locator("h1")).toBeVisible();
+    const opacities = await page.locator("[data-hero-ing], .hero-line").evaluateAll((els) => els.map((e) => Number(getComputedStyle(e).opacity)));
+    expect(opacities.every((o) => o === 1)).toBe(true);
+    await ctx.close();
   });
 });
 
 test.describe("reduced-motion @a11y", () => {
-  test("sin intro, sin Lenis y todo el contenido visible", async ({ page }, info) => {
+  test("sin Lenis, sin giros y todo el contenido visible", async ({ page }, info) => {
     test.skip(info.project.name !== "reduced-motion");
     await page.goto("/es");
-    await expect(page.locator("html")).not.toHaveClass(/intro/);
+    await expect(page.locator("html")).not.toHaveClass(/js-motion/);
     expect(await page.evaluate(() => !!window.__lenis)).toBe(false);
     const hidden = await page.evaluate(() =>
       [...document.querySelectorAll("[data-reveal]")].filter((e) => Number(getComputedStyle(e).opacity) < 1).length,
