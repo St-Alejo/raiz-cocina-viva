@@ -62,18 +62,33 @@ test.describe("vitrina del bowl", () => {
 });
 
 test.describe("la cocina", () => {
-  test("la foto de la cocina se abre al entrar @motion", async ({ page }, info) => {
+  test("la miniatura del titular crece hasta el ancho completo @motion", async ({ page }, info) => {
     await page.goto("/es");
-    const photo = page.locator("[data-open-photo]").first();
-    await photo.scrollIntoViewIfNeeded();
-    await expect(photo.locator("img")).toHaveJSProperty("complete", true, { timeout: 8000 });
-    const clip = () => photo.evaluate((e) => getComputedStyle(e).clipPath);
-    if (info.project.name === "reduced-motion") {
-      expect(await clip()).toBe("none");
+    const target = page.locator("[data-flip-target]");
+    const photo = page.locator("[data-flip-el]");
+    await page.mouse.wheel(0, 40);
+    if (info.project.name !== "desktop") {
+      // En móvil, tablet y reduced-motion la foto va en su tamaño, sin recorte escalonado.
+      await target.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(600);
+      const [a, b] = await Promise.all([photo.boundingBox(), target.boundingBox()]);
+      expect(Math.abs(a!.width - b!.width)).toBeLessThan(2);
+      expect(await photo.evaluate((e) => getComputedStyle(e).clipPath)).toBe("none");
       return;
     }
-    await page.evaluate(() => window.scrollBy(0, window.innerHeight * 0.6));
-    await expect.poll(clip, { timeout: 4000 }).toMatch(/inset\(0(px|%)?/);
+    await expect.poll(() => page.evaluate(() => window.__raiz?.motion)).toBe("ready");
+    await page.locator("#cocina-title").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    const small = (await photo.boundingBox())!.width;
+    const full = (await target.boundingBox())!.width;
+    expect(small).toBeLessThan(full * 0.5);
+    await page.evaluate(() => {
+      const t = document.querySelector<HTMLElement>("[data-flip-target]")!;
+      const y = t.getBoundingClientRect().top + scrollY - innerHeight * 0.1;
+      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo(0, y);
+    });
+    await expect.poll(async () => (await photo.boundingBox())!.width, { timeout: 5000 }).toBeGreaterThan(full * 0.95);
   });
 });
 

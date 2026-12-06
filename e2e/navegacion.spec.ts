@@ -124,32 +124,48 @@ test.describe("scroll y estructura", () => {
     await expect.poll(() => block.evaluate((e) => Number(getComputedStyle(e).opacity)), { timeout: 2500 }).toBeGreaterThan(0.99);
   });
 
-  test("el bowl del héroe gira con el scroll @motion", async ({ page }, info) => {
+  test("la secuencia del héroe avanza con el scroll @motion", async ({ page }, info) => {
     await page.goto("/es");
-    const bowl = page.locator("[data-hero-bowl]");
-    const angle = () => bowl.evaluate((e) => {
-      const m = new DOMMatrix(getComputedStyle(e).transform);
-      return Math.round((Math.atan2(m.b, m.a) * 180) / Math.PI);
-    });
-    await page.waitForTimeout(400);
-    await page.mouse.wheel(0, 500);
+    const hero = page.locator("#fresco");
     if (info.project.name === "reduced-motion") {
-      await page.waitForTimeout(600);
-      expect(await angle()).toBe(0);
+      await page.mouse.wheel(0, 600);
+      await page.waitForTimeout(800);
+      await expect(hero).not.toHaveAttribute("data-seq-frame", /\d/);
+      await expect(page.locator("#fresco .seq-poster-still img")).toBeVisible();
       return;
     }
-    await expect.poll(angle, { timeout: 4000 }).toBeGreaterThan(10);
+    await expect(hero).toHaveAttribute("data-seq-live", "", { timeout: 8000 });
+    expect(Number(await hero.getAttribute("data-seq-frame"))).toBe(0);
+    await page.evaluate(() => {
+      const y = innerHeight * 1.4;
+      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo(0, y);
+    });
+    await expect.poll(async () => Number(await hero.getAttribute("data-seq-frame")), { timeout: 5000 }).toBeGreaterThan(40);
   });
 });
 
 test.describe("héroe", () => {
-  test("los ingredientes entran y se posan con su etiqueta", async ({ page }) => {
+  test("cada ingrediente muestra su origen al caer en el bowl", async ({ page }, info) => {
     await page.goto("/es");
-    const ings = page.locator("[data-hero-ing]");
-    await expect(ings).toHaveCount(5);
-    await expect.poll(() => ings.evaluateAll((els) => els.every((e) => Number(getComputedStyle(e).opacity) > 0.99)), { timeout: 4000 }).toBe(true);
-    await expect(page.locator("[data-hero-label]")).toHaveCount(3);
-    await expect(page.locator("[data-hero-label]").first()).toContainText("Jardín");
+    const labels = page.locator("[data-hero-label]");
+    await expect(labels).toHaveCount(6);
+    await expect(labels.first()).toContainText("Nariño");
+    const shown = () => labels.evaluateAll((els) => els.filter((e) => Number(getComputedStyle(e).opacity) > 0.99).length);
+    if (info.project.name === "reduced-motion") {
+      expect(await shown()).toBe(6);
+      return;
+    }
+    await expect(page.locator("#fresco")).toHaveAttribute("data-seq-ready", "", { timeout: 8000 });
+    await page.waitForTimeout(400);
+    expect(await shown()).toBe(0);
+    await page.evaluate(() => {
+      const hero = document.querySelector<HTMLElement>("#fresco")!;
+      const y = hero.offsetHeight - innerHeight * 2;
+      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo(0, y);
+    });
+    await expect.poll(shown, { timeout: 5000 }).toBe(6);
   });
 
   test("sin JavaScript el héroe se ve completo", async ({ browser }, info) => {
@@ -158,8 +174,12 @@ test.describe("héroe", () => {
     const page = await ctx.newPage();
     await page.goto("/es");
     await expect(page.locator("h1")).toBeVisible();
-    const opacities = await page.locator("[data-hero-ing], .hero-line").evaluateAll((els) => els.map((e) => Number(getComputedStyle(e).opacity)));
+    await expect(page.locator("#fresco .seq-poster-still img")).toBeVisible();
+    const opacities = await page.locator("[data-hero-label], .hero-line").evaluateAll((els) => els.map((e) => Number(getComputedStyle(e).opacity)));
+    expect(opacities).toHaveLength(8);
     expect(opacities.every((o) => o === 1)).toBe(true);
+    // Sin JS no hay recorrido largo: el héroe mide una pantalla.
+    expect(await page.locator("#fresco").evaluate((e) => (e as HTMLElement).offsetHeight)).toBeLessThan(1000);
     await ctx.close();
   });
 });
