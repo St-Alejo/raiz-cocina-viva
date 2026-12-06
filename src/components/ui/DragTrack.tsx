@@ -169,7 +169,7 @@ export function DragTrack({
           onClick={() => step(-1)}
           disabled={edges.start}
           aria-label={labels.previous}
-          className="grid size-12 place-items-center rounded-full border-2 border-selva text-selva disabled:opacity-30"
+          className="grid size-12 place-items-center rounded-full border-2 border-current disabled:opacity-30"
           data-track-prev
         >
           <ArrowIcon className="size-5" dir="left" />
@@ -179,7 +179,7 @@ export function DragTrack({
           onClick={() => step(1)}
           disabled={edges.end}
           aria-label={labels.next}
-          className="grid size-12 place-items-center rounded-full border-2 border-selva text-selva disabled:opacity-30"
+          className="grid size-12 place-items-center rounded-full border-2 border-current disabled:opacity-30"
           data-track-next
         >
           <ArrowIcon className="size-5" />

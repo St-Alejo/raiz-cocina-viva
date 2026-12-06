@@ -65,7 +65,7 @@ export function BowlStage({ bowls, title, lead, labels }: { bowls: StageBowl[]; 
 
   return (
     <div className="bowl-stage grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8" data-bowl-stage data-index={index}>
-      <div className="lg:col-span-4">
+      <div className="lg:col-span-5">
         <h2 id="bowl-title" className="text-h2 text-papel" data-reveal>
           {title}
         </h2>
@@ -99,7 +99,7 @@ export function BowlStage({ bowls, title, lead, labels }: { bowls: StageBowl[]; 
         </div>
       </div>
 
-      <div className="relative lg:col-span-8">
+      <div className="relative lg:col-span-7">
         <div
           ref={chips}
           className="bowl-disc-wrap relative mx-auto aspect-square w-full max-w-[min(820px,86vh)] touch-pan-y"
