@@ -109,56 +109,74 @@ html.lenis body {
     radial-gradient(60% 55% at 72% 46%, rgb(212 228 69 / 0.10), transparent 70%),
     radial-gradient(90% 80% at 70% 40%, #17301f, var(--color-noche) 72%);
 }
-.hero-grid {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "title" "stage" "copy";
-  align-content: start;
-  row-gap: 1.5rem;
-  padding-top: 1.75rem;
+/* Secuencias de fotogramas con el scroll (ScrollSequence). Sin JS o con reduced-motion: póster quieto. */
+.seq-sticky { position: relative; min-height: 100svh; overflow: hidden; }
+.seq-poster { position: absolute; inset: 0; z-index: 0; }
+.seq-poster img { width: 100%; height: 100%; object-fit: cover; }
+/* Con movimiento se parte del primer fotograma; sin él, la imagen final quieta. */
+.seq-poster-motion { display: none; }
+.js-motion .seq:not([data-seq-static]) .seq-poster-motion { display: block; }
+.js-motion .seq:not([data-seq-static]) .seq-poster-still { display: none; }
+.seq-canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s ease; }
+.seq[data-seq-live] .seq-canvas { opacity: 1; }
+.js-motion .seq:not([data-seq-static]) { height: calc(100svh + var(--seq-length)); }
+.js-motion .seq:not([data-seq-static]) > .seq-sticky { position: sticky; top: 0; height: 100svh; min-height: 0; }
+.js-motion .seq-curtain:not([data-seq-static]) + * { margin-top: -100svh; position: relative; z-index: 1; }
+.js-motion .seq:not([data-seq-ready]):not([data-seq-static]) [data-seq-in] {
+  opacity: 0;
+  animation: hero-fallback 0s linear 3s forwards;
 }
-.hero-title { grid-area: title; }
-.hero-copy { grid-area: copy; }
-.hero-stage {
-  grid-area: stage;
-  position: relative;
-  width: min(100%, 34rem);
-  aspect-ratio: 1;
-  justify-self: center;
-}
-.hero-bowl { position: absolute; inset: 14%; border-radius: 9999px; }
-.hero-shadow {
-  position: absolute; inset: 16% 12% 8% 16%; border-radius: 9999px;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
-  transform: translate(4%, 6%);
-}
-.hero-ing { position: absolute; }
-.hero-ing img { filter: drop-shadow(0 18px 18px rgb(0 0 0 / 0.45)); }
-.ing-label {
-  position: absolute; white-space: nowrap; font-size: 0.8rem; line-height: 1.2;
-  padding: 0.4rem 0.7rem; border-radius: 9999px;
-  background: var(--color-papel); color: var(--color-selva); font-weight: 600;
-}
-.ing-label b { color: var(--color-aguacate); font-weight: 700; }
-@media (min-width: 640px) { .ing-label { font-size: 0.9rem; } }
 
+/* Encuadre con --fit-*: el fotograma se dibuja a una altura y centro dados, sobre el color de su fondo. */
+.seq-fit .seq-poster img {
+  position: absolute; width: auto; max-width: none; object-fit: fill;
+  height: calc(var(--fit-h) * 100%);
+  left: calc(var(--fit-x) * 100%); top: calc(var(--fit-y) * 100%);
+  transform: translate(-50%, -50%);
+}
+.hero .seq-sticky { background-color: #12251c; --fit-h: 0.5; --fit-x: 0.5; --fit-y: 0.5; }
+@media (min-width: 640px) { .hero .seq-sticky { --fit-h: 0.5; --fit-y: 0.62; } }
+@media (min-width: 1024px) { .hero .seq-sticky { --fit-h: 0.8; --fit-x: 0.69; --fit-y: 0.52; } }
+
+/* Héroe: el bowl se llena con el scroll; titular a la izquierda, orígenes que aparecen al caer cada cosa */
+.hero-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgb(10 21 16 / 0.82) 0%, rgb(10 21 16 / 0.15) 42%, rgb(10 21 16 / 0.2) 62%, rgb(10 21 16 / 0.88) 100%);
+}
+.hero-layer { position: relative; z-index: 2; display: flex; min-height: 100svh; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+.js-motion .seq:not([data-seq-static]) .hero-layer { height: 100%; min-height: 0; }
+.hero-origins { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ing-label {
+  display: inline-flex; flex-direction: column; white-space: nowrap; font-size: 0.8rem; line-height: 1.2;
+  padding: 0.45rem 0.8rem; border-radius: 1rem;
+  background: rgb(255 253 247 / 0.92); color: var(--color-selva); font-weight: 600;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+.ing-label b { color: var(--color-aguacate); font-weight: 600; font-size: 0.85em; }
+@media (min-width: 640px) { .ing-label { font-size: 0.95rem; padding: 0.6rem 1rem; } }
+/* Cobertura: vuelo sobre Medellín con tarjetas de zona */
+.coverage-scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgb(10 21 16 / 0.75) 0%, transparent 38%, transparent 55%, rgb(10 21 16 / 0.7) 100%);
+}
+.coverage-layer { position: relative; z-index: 2; display: flex; min-height: 100svh; flex-direction: column; justify-content: space-between; gap: 3rem; }
+.js-motion .seq:not([data-seq-static]) .coverage-layer { height: 100%; min-height: 0; }
+.seq-cards { display: grid; gap: 1rem; }
+@media (min-width: 768px) { .seq-cards { grid-template-columns: repeat(2, minmax(0, 26rem)); } }
+.js-motion .seq:not([data-seq-static]) .seq-cards { grid-template-columns: minmax(0, 26rem); justify-content: center; }
+.js-motion .seq:not([data-seq-static]) .seq-cards > * { grid-area: 1 / 1; align-self: end; }
+@media (min-width: 1024px) { .js-motion .seq:not([data-seq-static]) .seq-cards { justify-content: end; } }
+.glass {
+  background: rgb(16 36 26 / 0.55);
+  backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px rgb(255 253 247 / 0.16), 0 20px 50px rgb(0 0 0 / 0.3);
+}
 @media (min-width: 1024px) {
-  .hero-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: 1fr auto;
-    grid-template-areas:
-      "title title title title title title stage stage stage stage stage stage"
-      "copy copy copy copy copy . stage stage stage stage stage stage";
-    column-gap: 2rem;
-    align-content: stretch;
-    padding-top: clamp(1.5rem, 5vh, 4rem);
-  }
-  .hero-title { align-self: end; }
-  .hero-stage {
-    align-self: center;
-    width: min(52vw, calc(100svh - 10rem), 860px);
-    justify-self: end;
-    margin-right: calc(var(--gutter) * -0.5);
-  }
+  .hero-scrim { background: linear-gradient(90deg, rgb(10 21 16 / 0.9) 0%, rgb(10 21 16 / 0.55) 34%, transparent 58%); }
+  .hero-layer { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto; column-gap: 2rem; }
+  .hero-text { grid-column: 1 / span 6; grid-row: 1 / span 2; align-self: center; }
+  .hero-side { grid-column: 9 / span 4; grid-row: 1 / span 2; align-self: center; }
+  .hero-origins { flex-direction: column; align-items: flex-end; gap: 0.75rem; }
 }
 
 /* Botón CTA: el texto se desliza y entra su copia; el círculo crece */
@@ -220,10 +238,8 @@ html[data-menu-open] { overflow: hidden; }
 .reveal-line { padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .site-header { will-change: transform; }
 
-/* Estado inicial del héroe con JS y movimiento; si el JS no llega, se muestra a los 2,5 s. */
-.js-motion:not([data-hero-ready]) .hero-line,
-.js-motion:not([data-hero-ready]) [data-hero-ing],
-.js-motion:not([data-hero-ready]) [data-hero-label] {
+/* Estado inicial del titular con JS y movimiento; si el JS no llega, se muestra a los 2,5 s. */
+.js-motion:not([data-hero-ready]) .hero-line {
   opacity: 0;
   animation: hero-fallback 0s linear 2.5s forwards;
 }
