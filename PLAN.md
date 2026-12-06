@@ -541,3 +541,63 @@ de la escena) para poder afirmar sobre animaciones sin depender de píxeles.
   En vivo: 101/101 E2E dos veces; Lighthouse móvil 97–100 / 96–100 / 100 / 100. README con capturas propias.
 - **Pendiente (opcional):** conectar el repo a Vercel para despliegues automáticos; el manifiesto de
   «Nosotros» baja Accesibilidad a 96 mientras está atenuado.
+
+## Rediseño v2 (dirección fotográfica)
+
+Origen: `docs/REDISENO-V2.md`. Steven comparó la v1 con eatnaked.co y la ve muy por debajo.
+
+### Crítica rápida de la v1 (design-taste-frontend, ronda 0: 52/100)
+- **En un segundo se ve** un titular genérico sobre crema y un bowl 3D de plastilina en un disco lima. El
+  producto, que es lo que vende, parece de juguete (bowl, lonchera, olla y los renders de `img/platos`).
+- **Huecos:** el pin del héroe, el mapa sticky y el panel de la cocina dejan rectángulos oscuros de
+  500–1 400 px en scroll rápido y en capturas de página completa.
+- **Color sin sistema:** lima, rosa pitaya, magenta, maíz y crema a la vez; ninguno manda.
+- **Lo que se salva:** el contenido completo (menú, planes, cobertura, FAQ), el constructor de bowl, el
+  pedido por WhatsApp con texto armado, la accesibilidad y el rendimiento.
+- Inspector: 11 FAIL / 4 WARN (titulares de 3–4 líneas, h1 a 1 019 px en móvil, blank-gap ×4,
+  icon-cards a 390, etiquetas ocultas en reduced-motion).
+
+### Idea
+**El bowl cenital de Raíz se vuelve el dial del scroll:** gira mientras los ingredientes de Antioquia y
+Nariño entran y se posan, cada uno con su origen. Cosa viva: elegir el bowl (selector con giro de 90°) y
+armar el propio (constructor).
+
+### Sistema
+- **Paleta:** escenario `selva #10241A` → `noche #0A1510` para héroe, bowls, cocina y cierre; `crema
+  #F6F1E4` / `papel` solo en secciones de contenido (metas, planes, cobertura, FAQ). `lulo #D4E445` es el
+  único acento (CTA principal, cifras, subrayado activo). Fuera pitaya, magenta y maíz.
+- **Luz:** brillo radial cálido y un halo lima muy suave detrás del producto (no degradados de fondo de
+  sección); sombras de contacto bajo los recortes.
+- **Tipo:** Bricolage (titulares cortos, ≤ 32 caracteres, contraste de escala: una palabra enorme) +
+  Instrument Sans. Escala reducida a 6 tamaños.
+- **Imagen:** fotos de Higgsfield (`public/img/v2/`, GPT Image 2.6) re-codificadas a WebP q≈80;
+  9 fotos cenitales nuevas para el resto del menú (tope 15). Nada de vídeo de IA.
+
+### Home, sección por sección
+| # | Sección | Fondo | Contenido y movimiento |
+|---|---|---|---|
+| 1 | Héroe | selva/noche | h1 corto + una línea + CTA WhatsApp y «Ver menú»; bowl Lulo-Lima recortado grande (`priority`, `sizes`); 5 ingredientes recortados con etiqueta de origen. Al cargar los ingredientes entran y se posan (timeline); al salir, el bowl gira con scrub y los ingredientes hacen parallax. Sin pin. Sin JS: todo en su sitio. |
+| 2 | Origen | crema | Lulo partido (foto) + flat lay de ingredientes; frase ≤ 25 palabras; tres horas del día. |
+| 3 | Metas | crema | Acordeón restilizado con fotos de los platos nuevos; sin tarjetas con icono. |
+| 4 | Bowls | noche | Selector de 3 bowls: recorte que gira con el scroll al cruzar la pantalla y cambio con giro de 90°; ingredientes enlazados con chips de origen. |
+| 5 | Planes | crema | Banda cinematográfica `hero-recipientes` + abanico de planes con fotos nuevas. |
+| 6 | Cobertura | selva | Mapa SVG plano restilizado (sin three), zonas que se encienden con la lista. |
+| 7 | Cocina | noche | Foto `cocina` que crece (clip-path) al entrar + cifras. Sustituye el vídeo de la olla. |
+| 8 | A tu mesa | crema | Foto `lonchera` partida en dos con los textos «De nuestra cocina / A tu mesa». |
+| 9 | Únete | noche | Testimonios arrastrables + cierre con ingredientes flotando y CTA. |
+
+Todas las animaciones de scroll ocurren mientras la sección cruza la pantalla (scrub sin pin): no hay
+pantallas vacías en capturas. `prefers-reduced-motion`: sin giros ni vuelos, composición estática.
+
+### Páginas internas
+- `PageHeader` en escenario oscuro con un recorte de bowl; sin discos de color.
+- Menú y constructor: fotos reales para los 12 platos; las tarjetas recortan la foto en círculo.
+
+### Se retira
+three, @react-three/fiber, drei, `components/three/*`, `public/models/*.glb`, `public/video/olla-*`,
+`img/platos/*`, `PlatoArt` si queda sin uso, `StageDots` (indicador de etapas, ruido visual), y las
+pruebas `tres-d`/assets que dependían de ellos.
+
+### Verificación
+E2E dos veces, Lighthouse móvil (P ≥ 80; A11y/SEO/BP ≥ 90), inspector «después», capturas 390/768/1440 en
+`research/capturas/v2/despues/`, pasada de pulido con `impeccable`, despliegue y E2E contra la URL en vivo.

@@ -54,6 +54,6 @@ next-env.d.ts
 /assets-src/renders/
 
 # informes del inspector de diseño (se regeneran)
-/.taste-skill/inspect/
+/.taste-skill/
 
 .vercel
