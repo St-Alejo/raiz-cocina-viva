@@ -557,6 +557,28 @@ de la escena) para poder afirmar sobre animaciones sin depender de píxeles.
 - **Pendiente:** el bowl de «Arma tu bowl» sigue siendo un disco plano ilustrado (no foto); un vídeo real
   de cocina daría el último salto frente a referentes con footage.
 
+- **Rediseño v3 (dic. 2026), desplegado:** `ScrollSequence` (canvas fijo con scrub y tramos) para el bowl
+  que se llena en el héroe (160 fotogramas horizontales) y el vuelo sobre Medellín con tarjetas por zona
+  (150 fotogramas por orientación; el fundido del fotograma ~69 queda a mitad de tramo, mientras cambian
+  las tarjetas). Fotogramas de vídeos Kling 4.0 extraídos con ffmpeg; nada de Seedance.
+  Coreografías nuevas: miniatura que crece a ancho completo (Flip), cartas con rebote elástico,
+  testimonios que entran deslizando y telón al final del héroe. GIF del scroll y comparación lado a lado
+  con el referente en `research/capturas/v3/` (ignoradas por git).
+- **Rendimiento v3 (en curso):**
+  - Primer despliegue: la portada pedía los 160 fotogramas al cargar (6–7 MB) y bajó a 67–69 en vivo.
+  - `149a0ec`: ningún fotograma se pide antes de la primera interacción; la cobertura solo se monta
+    cerca de su sección. Descarga de la portada: 501 KB.
+  - `fb633a7`: la línea de tiempo del héroe también espera a la primera interacción; `data-seq-wait`
+    evita que el respaldo CSS de 3 s muestre las etiquetas antes de tiempo.
+  - Lighthouse móvil en vivo tras `fb633a7`: `/es` 69 / 70 / 74, `/en` 68, `/es/menu` 84; Accesibilidad,
+    Buenas prácticas y SEO en 100. En local: portada 59–85, menú 73–84.
+  - **Medición no fiable:** el equipo tenía ~450 procesos python y ~440 powershell colgados (≈22 GB).
+    En la traza de Lighthouse una tarea de 313 ms solo tiene ~130 ms de trabajo del navegador. El menú,
+    sin cambios desde la v2 (99–100), cae a 73–84. Recién hecha, la v3 dio 94–96 en local.
+    **Pendiente:** volver a medir (mediana de 3 en `/es` y `/en`, meta ≥ 80) con la máquina libre.
+  - E2E: 102 pasan en local. En vivo, 98 pasan y 4 fallan: son pruebas con límite de 1–2,5 s
+    (vitrina del bowl, menú rápido, reveal) y pasan al repetirlas en local.
+
 ## Rediseño v2 (dirección fotográfica)
 
 Origen: `docs/REDISENO-V2.md`. Steven comparó la v1 con eatnaked.co y la ve muy por debajo.
