@@ -147,6 +147,7 @@ const en: Dictionary = {
     hours: "Mon–Fri 7:00–17:00",
     address: "Cra. 76 #33-20, Laureles, Medellín",
     demo: "Portfolio demo site. Raíz is a fictional business and the WhatsApp number does not exist.",
+    madeBy: "Designed and built by",
     credits: "Openly licensed photos",
     up: "Back to top",
     explore: "Explore",

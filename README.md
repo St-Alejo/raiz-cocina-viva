@@ -1,6 +1,6 @@
 # Raíz Cocina Viva
 
-> Sitio de una cocina de comida saludable en Medellín: bowls y planes semanales con lulo, aguacate Hass y quinoa de Nariño, pedidos por WhatsApp. Negocio ficticio creado para el portafolio.
+> Sitio de una cocina de comida saludable en Medellín: bowls y planes semanales con lulo, aguacate Hass y quinoa de Nariño, pedidos por WhatsApp. Negocio ficticio creado para el portafolio de [NexoSumak](https://nexosumak.com).
 
 **Demo:** https://25-raiz-cocina-viva.vercel.app
 

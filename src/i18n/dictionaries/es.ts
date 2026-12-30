@@ -145,6 +145,7 @@ const es = {
     hours: "Lun–vie 7:00–17:00",
     address: "Cra. 76 #33-20, Laureles, Medellín",
     demo: "Sitio demo de portafolio. Raíz es un negocio ficticio y el número de WhatsApp no existe.",
+    madeBy: "Diseño y desarrollo:",
     credits: "Fotos con licencia libre",
     up: "Subir",
     explore: "Explora",

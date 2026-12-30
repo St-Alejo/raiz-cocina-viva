@@ -64,7 +64,11 @@ export async function Footer() {
 
       <div className="mt-10 grid gap-6 border-t-2 border-selva-2 pt-6 text-[0.9rem] text-niebla lg:grid-cols-12">
         <p className="lg:col-span-4">
-          © 2026 Raíz Cocina Viva. {t.footer.demo}
+          © 2026 Raíz Cocina Viva. {t.footer.demo} {t.footer.madeBy}{" "}
+          <a href="https://nexosumak.com" target="_blank" rel="noopener" className="underline decoration-1 underline-offset-2 hover:text-crema">
+            NexoSumak
+          </a>
+          .
         </p>
         <details className="lg:col-span-8">
           <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-crema">{t.footer.credits}</summary>
